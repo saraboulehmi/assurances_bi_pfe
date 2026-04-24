@@ -1,0 +1,27 @@
+# Environnement virtuel Python (lourd, inutile sur GitHub)
+venv/
+env/
+.venv/
+
+# Fichiers Python compilés (générés automatiquement)
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Variables d'environnement (MOTS DE PASSE - ne jamais partager !)
+.env
+.env.local
+
+# Base de données locale
+*.db
+*.sqlite3
+
+# Editeurs de code
+.vscode/
+.idea/
+*.suo
+
+# Système d'exploitation
+.DS_Store
+Thumbs.db
