@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartAssur— Plateforme Décisionnelle</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+  <style>
+    .carte-btn {
+      font-size:12px; padding:5px 14px; border-radius:99px;
+      border:1px solid #d1d5db; cursor:pointer;
+      background:transparent; color:#6b7280; transition:all .15s;
+    }
+    .carte-btn:hover { background:#f3f4f6; }
+    .carte-btn.active { background:#e6f1fb; color:#0c447c; border-color:#378add; font-weight:500; }
+    .carte-leaflet-tip { background:#fff; border:none; box-shadow:0 4px 16px rgba(0,0,0,0.12); border-radius:8px; font-size:12px; padding:6px 10px; color:#1a1a18; }
+    .carte-leaflet-tip::before { display:none; }
+    .gov-path { cursor:pointer; stroke:#fff; stroke-width:0.8; transition:opacity .15s; }
+    .gov-path:hover { opacity:.75; stroke-width:1.8; }
+    .gov-path.selected { stroke:#1a1a18; stroke-width:2; }
+
+    /* Modal sinistre */
+    .modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.4); z-index:1000; align-items:center; justify-content:center; }
+    .modal-overlay.open { display:flex; }
+    .modal-box { background:#fff; border-radius:16px; padding:24px; width:480px; max-width:95vw; max-height:85vh; overflow-y:auto; box-shadow:0 20px 60px rgba(0,0,0,0.2); }
+    .modal-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+    .modal-title { font-size:16px; font-weight:600; }
+    .modal-close { background:none; border:none; cursor:pointer; font-size:20px; color:#6b7280; line-height:1; }
+    .modal-row { display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid #f3f4f6; font-size:13px; }
+    .modal-row:last-child { border-bottom:none; }
+    .modal-label { color:#6b7280; }
+    .modal-value { font-weight:500; }
+
+    /* ---- Panels topbar ---- */
+    .tp-panel {
+      display:none; position:fixed; top:58px; right:16px;
+      background:#fff; border-radius:14px; box-shadow:0 8px 40px rgba(0,0,0,0.15);
+      z-index:900; min-width:320px; max-width:360px;
+      animation: panelIn .18s ease;
+    }
+    .tp-panel.open { display:block; }
+    @keyframes panelIn { from{opacity:0;transform:translateY(-8px)} to{opacity:1;transform:translateY(0)} }
+    .tp-panel-header { display:flex; justify-content:space-between; align-items:center; padding:16px 18px 12px; border-bottom:1px solid #f0f0ee; }
+    .tp-panel-title { font-size:14px; font-weight:600; color:#1a1a18; }
+    .tp-panel-close { background:none; border:none; cursor:pointer; font-size:18px; color:#9ca3af; line-height:1; }
+    .tp-panel-close:hover { color:#1a1a18; }
+    .tp-panel-body { padding:12px 0; max-height:360px; overflow-y:auto; }
+
+    /* Notifications */
+    .notif-item { display:flex; align-items:flex-start; gap:12px; padding:10px 18px; cursor:pointer; transition:background .12s; }
+    .notif-item:hover { background:#f9f9f7; }
+    .notif-icon { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .notif-icon svg { width:16px; height:16px; }
+    .notif-icon.red { background:#fef2f2; color:#ef4444; }
+    .notif-icon.yellow { background:#fffbeb; color:#f59e0b; }
+    .notif-icon.blue { background:#eff6ff; color:#3b82f6; }
+    .notif-icon.green { background:#f0fdf4; color:#10b981; }
+    .notif-text { flex:1; }
+    .notif-title { font-size:13px; font-weight:500; color:#1a1a18; margin-bottom:2px; }
+    .notif-sub { font-size:11px; color:#9ca3af; }
+    .notif-unread { width:7px; height:7px; border-radius:50%; background:#ef4444; margin-top:5px; flex-shrink:0; }
+    .notif-footer { padding:10px 18px; border-top:1px solid #f0f0ee; text-align:center; font-size:12px; color:#378add; cursor:pointer; font-weight:500; }
+    .notif-footer:hover { color:#185fa5; }
+
+    /* Recherche */
+    .search-panel-input-wrap { padding:12px 18px; border-bottom:1px solid #f0f0ee; display:flex; align-items:center; gap:10px; }
+    .search-panel-input { flex:1; border:none; outline:none; font-size:14px; color:#1a1a18; background:transparent; }
+    .search-panel-input::placeholder { color:#9ca3af; }
+    .search-results { padding:4px 0; }
+    .search-result-item { display:flex; align-items:center; gap:12px; padding:9px 18px; cursor:pointer; transition:background .12s; }
+    .search-result-item:hover { background:#f9f9f7; }
+    .search-result-num { font-size:12px; font-weight:600; color:#378add; font-family:'DM Mono',monospace; min-width:60px; }
+    .search-result-info { flex:1; }
+    .search-result-title { font-size:13px; color:#1a1a18; }
+    .search-result-sub { font-size:11px; color:#9ca3af; }
+    .search-empty { padding:24px 18px; text-align:center; color:#9ca3af; font-size:13px; }
+
+    /* Profil */
+    .profile-header { padding:20px 18px 16px; text-align:center; border-bottom:1px solid #f0f0ee; }
+    .profile-avatar-big { width:56px; height:56px; border-radius:50%; background:#2e7d5e; color:#fff; font-size:20px; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 10px; }
+    .profile-name { font-size:15px; font-weight:600; color:#1a1a18; margin-bottom:4px; }
+    .profile-email { font-size:12px; color:#9ca3af; margin-bottom:8px; }
+    .profile-body { padding:12px 18px; }
+    .profile-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #f9f9f7; font-size:13px; }
+    .profile-row:last-child { border-bottom:none; }
+    .profile-label { color:#9ca3af; }
+    .profile-val { font-weight:500; color:#1a1a18; }
+    .profile-logout { margin:8px 18px 16px; width:calc(100% - 36px); padding:9px; border-radius:8px; border:1px solid #ef4444; background:transparent; color:#ef4444; font-size:13px; font-weight:500; cursor:pointer; transition:all .15s; }
+    .profile-logout:hover { background:#ef4444; color:#fff; }
+  </style>
+</head>
+<body>
+
+<!-- ================================================================
+     PAGE DE CONNEXION
+     ================================================================ -->
+<div class="login-page" id="loginPage">
+ <div class="login-card">
+
+  <!-- PANNEAU GAUCHE -->
+  <div class="login-left">
+    <div class="login-left-logo">
+      <img src="SmartAssur.png" alt="SmartAssur logo">
+    </div>
+    <div class="login-left-slogan">Optimiser les décisions,<br>maîtriser les risques !</div>
+    
+  </div>
+
+  <!-- PANNEAU DROIT -->
+  <div class="login-right">
+    <div class="login-body">
+
+      <h2>Se connecter à <span style="color:black;">SmartAssur</span></h2>
+
+      <div class="login-alert" id="loginAlert">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="loginAlertMsg">Adresse e-mail ou mot de passe incorrect.</span>
+      </div>
+
+      <div class="form-group">
+        <div class="input-wrap">
+          <input class="form-input" type="email" id="loginEmail" placeholder="Adresse e-mail" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <div class="input-wrap">
+          <input class="form-input" type="password" id="loginPassword" placeholder="Mot de passe" autocomplete="current-password">
+        </div>
+      </div>
+<!--compte de demo-->
+      <div class="demo-info">
+        <div class="demo-info-title">Comptes de démonstration</div>
+        <div class="demo-row">
+          <span class="demo-row-label"><span class="badge badge-blue demo-row-badge">Responsable agence</span></span>
+          <span class="demo-row-creds" onclick="fillCredentials('responsableagence@assurance.com','demo123')" title="Cliquer pour remplir">responsableagence@assurance.com / demo123</span>
+        </div>
+        <div class="demo-row">
+          <span class="demo-row-label"><span class="badge badge-purple demo-row-badge">Responsable  siège</span></span>
+          <span class="demo-row-creds" onclick="fillCredentials('responsable siège@assurance.com','demo123')" title="Cliquer pour remplir">responsablesiège@assurance.com / demo123</span>
+        </div>
+        <div class="demo-row">
+          <span class="demo-row-label"><span class="badge badge-red demo-row-badge">Admin</span></span>
+          <span class="demo-row-creds" onclick="fillCredentials('admin@assurance.com','demo123')" title="Cliquer pour remplir">admin@assurance.com / demo123</span>
+        </div>
+      </div>
+<!--boutton se connecter-->
+      <button class="btn-login" onclick="handleLogin()" id="loginBtn">
+        <span id="loginBtnText">Se connecter</span>
+        <div class="spinner" id="loginSpinner"></div>
+        <svg id="loginBtnIcon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </button>
+
+    </div>
+  </div>
+
+</div>
+</div>
+
+
+<!-- ================================================================
+     APPLICATION PRINCIPALE
+     ================================================================ -->
+<div class="app" id="app">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+<div class="brand">
+</div>
+
+      <div class="user-card">
+        <div class="user-name" id="userName">—</div>
+        <div>
+          <span class="user-role-badge badge" id="userRoleBadge">—</span>
+        </div>
+        <div class="user-email-small" id="userEmail">—</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-label">Navigation</div>
+      <div class="nav-item active" onclick="goTo('dashboard',this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        Dashboard Global
+      </div>
+      <div class="nav-item" onclick="goTo('sinistres',this)">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        Analyse Sinistres
+        <span class="nav-badge" id="sinistreBadge">0</span>
+      </div>
+      <div class="nav-item" onclick="goTo('fraude',this)">
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Dashboard Fraude
+      </div>
+      <div class="nav-item" onclick="goTo('climat',this)">
+        <svg viewBox="0 0 24 24"><line x1="8" y1="19" x2="8" y2="21"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="16" y1="19" x2="16" y2="21"/><line x1="16" y1="13" x2="16" y2="15"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="12" y1="15" x2="12" y2="17"/><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/></svg>
+        Risque Climatique
+      </div>
+      <div class="nav-item admin-only" id="adminNav" style="display:none;" onclick="goTo('admin',this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Administration
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="logout()">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <span>Déconnexion</span>
+      </button>
+    </div>
+  </aside>
+
+
+  <!-- ===== CONTENU PRINCIPAL ===== -->
+  <div class="main-content" id="mainContent">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-menu" onclick="toggleSidebar()" title="Menu">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <span class="page-title" id="pageTitle">Dashboard Global</span>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-date" id="topbarDate"></span>
+        <button class="topbar-btn" title="Notifications" onclick="togglePanel('notifPanel',event)">
+          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="topbar-dot" id="notifDot"></span>
+        </button>
+        <button class="topbar-btn" title="Recherche" onclick="togglePanel('searchPanel',event)">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <div class="topbar-avatar" id="topbarAvatar" title="Profil" onclick="togglePanel('profilePanel',event)" style="cursor:pointer;">—</div>
+      </div>
+    </header>
+
+    <!-- PAGES -->
+    <main class="page-content">
+
+      <!-- ===== DASHBOARD GLOBAL ===== -->
+      <div class="page active" id="page-dashboard">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-label">Sinistres en cours</div>
+              <div class="kpi-icon blue">
+                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiSinistres">—</div>
+            <div class="kpi-change up">
+              <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span class="kpi-vs">vs mois dernier</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-label">Fraudes suspectes</div>
+              <div class="kpi-icon red">
+                <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiFraudes">—</div>
+            <div class="kpi-change down">
+              <svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+              <span class="kpi-vs">vs mois dernier</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-label">Montant total exposé</div>
+              <div class="kpi-icon green">
+                <svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor" stroke="none">DT</text></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiMontant">—</div>
+            <div class="kpi-change up">
+              <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span class="kpi-vs">vs mois dernier</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <div class="kpi-label">Taux de résolution</div>
+              <div class="kpi-icon purple">
+                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+            </div>
+            <div class="kpi-value" id="kpiTaux">—</div>
+            <div class="kpi-change up">
+              <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              <span class="kpi-vs">vs mois dernier</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;">
+              <div class="card-title">Évolution des sinistres et fraudes</div>
+              <div class="card-desc">6 derniers mois</div>
+            </div>
+            <div class="card-body" style="padding-top:0;">
+              <canvas id="chartEvolution" height="180"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;">
+              <div class="card-title">Montants exposés</div>
+              <div class="card-desc">Évolution sur 6 mois</div>
+            </div>
+            <div class="card-body" style="padding-top:0;">
+              <canvas id="chartMontants" height="180"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;">
+              <div class="card-title">Répartition par type de sinistre</div>
+              <div class="card-desc">Distribution actuelle</div>
+            </div>
+            <div class="card-body" style="padding-top:0;display:flex;align-items:center;justify-content:center;">
+              <canvas id="chartRepartition" height="220" style="max-height:220px;"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;">
+              <div class="card-title">Statistiques détaillées</div>
+              <div class="card-desc">Par catégorie de sinistre</div>
+            </div>
+            <div class="card-body" style="padding-top:0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--accent-blue)"></div>
+                  <span style="font-size:13px;font-weight:500;"></span>
+                </div>
+                <span style="font-size:12px;color:var(--text-secondary);font-family:'DM Mono',monospace;"></span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill blue" style="width:65%"></div></div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--accent-red)"></div>
+                  <span style="font-size:13px;font-weight:500;"></span>
+                </div>
+                <span style="font-size:12px;color:var(--text-secondary);font-family:'DM Mono',monospace;"></span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill red" style="width:54%"></div></div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--accent-yellow)"></div>
+                  <span style="font-size:13px;font-weight:500;"></span>
+                </div>
+                <span style="font-size:12px;color:var(--text-secondary);font-family:'DM Mono',monospace;"></span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill yellow" style="width:38%"></div></div>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <div style="width:10px;height:10px;border-radius:50%;background:var(--accent-green)"></div>
+                  <span style="font-size:13px;font-weight:500;"></span>
+                </div>
+                <span style="font-size:12px;color:var(--text-secondary);font-family:'DM Mono',monospace;"></span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill green" style="width:24%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARTE DES RISQUES LEAFLET -->
+        <div class="card" style="margin-top:20px;">
+          <div class="card-header" style="padding-bottom:12px;">
+            <div class="card-title">Carte des risques géographiques</div>
+            <div class="card-desc">Tunisie — données réelles MySQL · cliquez un gouvernorat</div>
+          </div>
+          <div class="card-body" style="padding-top:0;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+              <button class="carte-btn active" onclick="setCarteMetric('sinistres',this)">Nb sinistres</button>
+              <button class="carte-btn" onclick="setCarteMetric('cout',this)">Coût moyen</button>
+              <button class="carte-btn" onclick="setCarteMetric('fraude',this)">Taux fraude</button>
+              <button class="carte-btn" onclick="setCarteMetric('risque',this)">Score risque</button>
+            </div>
+            <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start;">
+              <div>
+                <div id="leaflet-map" style="height:420px;border-radius:10px;overflow:hidden;border:1px solid #e5e5e0;"></div>
+                <div style="display:flex;align-items:center;gap:5px;margin-top:8px;font-size:11px;color:var(--text-secondary);">
+                  <span id="leg-c0" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
+                  <span id="leg-c1" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
+                  <span id="leg-c2" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
+                  <span id="leg-c3" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
+                  <span id="leg-c4" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
+                  <span style="margin-left:4px;">Faible → Élevé</span>
+                </div>
+              </div>
+              <div>
+                <div style="font-size:13px;font-weight:500;margin-bottom:10px;" id="carte-detail-name">Cliquez un gouvernorat</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;" id="carte-detail-grid">
+                  <div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Sinistres</div><div style="font-size:15px;font-weight:500;">—</div></div>
+                  <div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Coût moyen</div><div style="font-size:15px;font-weight:500;">—</div></div>
+                  <div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Taux fraude</div><div style="font-size:15px;font-weight:500;">—</div></div>
+                  <div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Score risque</div><div style="font-size:15px;font-weight:500;">—</div></div>
+                </div>
+                <div style="font-size:13px;font-weight:500;margin-bottom:8px;">Top 5 — risque élevé</div>
+                <div id="carte-top5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ===== ANALYSE SINISTRES ===== -->
+      <div class="page" id="page-sinistres">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-header">
+            <div class="card-title" style="display:flex;align-items:center;gap:8px;">
+              <svg style="width:17px;height:17px;" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+              Filtres et recherche
+            </div>
+          </div>
+          <div class="filters-bar">
+            <div class="search-wrap">
+              <input class="form-control search-input" type="text" placeholder="Rechercher un sinistre…" oninput="filterSinistres()">
+            </div>
+            <select class="form-control" onchange="filterSinistres()" id="filterType">
+              <option value="">Tous les types</option>
+              <option>Dégât des eaux</option>
+              <option>Vol</option>
+              <option>Accident automobile</option>
+              <option>Incendie</option>
+              <option>Catastrophe naturelle</option>
+              <option>Bris de glace</option>
+            </select>
+            <select class="form-control" onchange="filterSinistres()" id="filterStatut">
+              <option value="">Tous les statuts</option>
+              <option></option>
+              <option></option>
+              <option></option>
+              <option></option>
+            </select>
+            <select class="form-control" onchange="filterSinistres()" id="filterPrio">
+              <option value="">Toutes priorités</option>
+              <option>Haute</option>
+              <option>Moyenne</option>
+              <option>Faible</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat"><div class="mini-stat-value blue" id="statTotal">0</div><div class="mini-stat-label">Dossiers filtrés</div></div>
+          <div class="mini-stat"><div class="mini-stat-value red" id="statSuspects">0</div><div class="mini-stat-label">Dossiers suspects</div></div>
+          <div class="mini-stat"><div class="mini-stat-value orange" id="statHaute">0</div><div class="mini-stat-label">Priorité haute</div></div>
+          <div class="mini-stat"><div class="mini-stat-value green" id="statMontant">0</div><div class="mini-stat-label">Montant total</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
+            <div class="card-title">Liste des sinistres</div>
+            <button class="btn btn-accent">
+              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Exporter
+            </button>
+          </div>
+          <div class="card-body" style="padding-top:0;">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>N° Sinistre</th>
+                    <th>Date</th>
+                    <th>Assuré</th>
+                    <th>Type</th>
+                    <th>Montant</th>
+                    <th>Score Fraude</th>
+                    <th>Statut</th>
+                    <th>Priorité</th>
+                    <th>Zone</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="sinistresTableBody">
+                  <tr class="empty-row"><td colspan="10">Aucun sinistre à afficher</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- ===== DASHBOARD FRAUDE ===== -->
+      <div class="page" id="page-fraude">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">Fraudes détectées</div><div class="kpi-icon red"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div></div>
+            <div class="kpi-value" id="fraudeKpiTotal">—</div>
+            <div class="kpi-change down"><svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg> <span class="kpi-vs">vs mois dernier</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">Montant économisé</div><div class="kpi-icon green"><svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor" stroke="none">DT</text></svg></div></div>
+            <div class="kpi-value" id="fraudeKpiMontant">—</div>
+            <div class="kpi-change up"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> <span class="kpi-vs">vs mois dernier</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">Taux de détection</div><div class="kpi-icon blue"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div></div>
+            <div class="kpi-value" id="fraudeKpiTaux">—</div>
+            <div class="kpi-change up"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="kpi-vs">vs mois dernier</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">Réseaux identifiés</div><div class="kpi-icon purple"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div>
+            <div class="kpi-value" id="fraudeKpiReseaux">—</div>
+            <div class="kpi-change up"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="kpi-vs">vs mois dernier</span></div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Tendance des fraudes</div><div class="card-desc">Détectées vs confirmées</div></div>
+            <div class="card-body" style="padding-top:0;"><canvas id="chartFraudeTendance" height="200"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Patterns de fraude</div><div class="card-desc">Répartition par type</div></div>
+            <div class="card-body" style="padding-top:0;">
+              <div class="chart-fixed" style="height:120px;margin-bottom:16px;"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/></svg><canvas id="chartFraudeTypes" height="200"></canvas></div>
+              <div class="pattern-item"><div class="pattern-dot" style="background:var(--accent-red)"></div><span class="pattern-label"></span><span class="pattern-val"></span></div>
+              <div class="pattern-item"><div class="pattern-dot" style="background:var(--accent-yellow)"></div><span class="pattern-label"></span><span class="pattern-val"></span></div>
+              <div class="pattern-item"><div class="pattern-dot" style="background:var(--accent-purple)"></div><span class="pattern-label"></span><span class="pattern-val"></span></div>
+              <div class="pattern-item"><div class="pattern-dot" style="background:var(--accent-blue)"></div><span class="pattern-label"></span><span class="pattern-val"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Fraudes par zone géographique</div><div class="card-desc">Nombre de cas &amp; montants</div></div>
+            <div class="card-body" style="padding-top:0;"><canvas id="chartFraudeZones" height="200"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Dossiers sous surveillance</div><div class="card-desc">Activité suspecte détectée</div></div>
+            <div class="card-body" style="padding-top:0;">
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Dossier</th><th>Tentatives</th><th>Montant</th><th>Statut</th></tr></thead>
+                  <tbody>
+                    <tr><td style="font-weight:600;"></td><td></td><td style="font-family:'DM Mono',monospace;"></td><td><span class="badge badge-red"></span></td></tr>
+                    <tr><td style="font-weight:600;"></td><td></td><td style="font-family:'DM Mono',monospace;"></td><td><span class="badge badge-yellow"></span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ===== RISQUE CLIMATIQUE ===== -->
+      <div class="page" id="page-climat">
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">Exposition totale</div><div class="kpi-icon blue"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div></div>
+            <div class="kpi-value" id="climatKpiExposition">—</div>
+            <div class="kpi-change" style="color:var(--text-secondary);font-size:12px;">Valeur assurée en zone à risque</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">Sinistres climatiques</div><div class="kpi-icon blue"><svg viewBox="0 0 24 24"><line x1="8" y1="19" x2="8" y2="21"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="16" y1="19" x2="16" y2="21"/><line x1="16" y1="13" x2="16" y2="15"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="12" y1="15" x2="12" y2="17"/><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/></svg></div></div>
+            <div class="kpi-value" id="climatKpiSinistres">—</div>
+            <div class="kpi-change up"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="kpi-vs">vs mois dernier</span></div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">Zones à risque élevé</div><div class="kpi-icon red"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div></div>
+            <div class="kpi-value" id="climatKpiZones">—</div>
+            <div class="kpi-change" style="color:var(--text-secondary);font-size:12px;">Régions nécessitant une vigilance</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-top"><div class="kpi-label">Indice de risque moyen</div><div class="kpi-icon orange"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div></div>
+            <div class="kpi-value" id="climatKpiIndice">—</div>
+            <div class="kpi-change down"><svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg><span class="kpi-vs">vs année dernière</span></div>
+          </div>
+        </div>
+
+        <div class="tab-pills">
+          <span class="tab-pill active" onclick="switchTab('climat','overview',this)">Vue d'ensemble</span>
+          <span class="tab-pill" onclick="switchTab('climat','zones',this)">Zones à risque</span>
+          <span class="tab-pill" onclick="switchTab('climat','projection',this)">Projections</span>
+        </div>
+
+        <div class="tab-content-section active" id="climat-overview">
+          <div class="charts-grid">
+            <div class="card">
+              <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Catastrophes naturelles</div><div class="card-desc">Évolution sur 6 mois</div></div>
+              <div class="card-body" style="padding-top:0;"><canvas id="chartCatnat" height="200"></canvas>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Projections d'impact</div><div class="card-desc">2026–2030</div></div>
+              <div class="card-body" style="padding-top:0;"><canvas id="chartProjections" height="200"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content-section" id="climat-zones">
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Zones géographiques à risque</div><div class="card-desc">Classement par niveau de risque</div></div>
+            <div class="card-body" style="padding-top:0;">
+              <div class="zone-item"><div class="zone-color" style="background:var(--accent-red)"></div><div class="zone-info"><div class="zone-name"></div><div class="zone-sub"></div></div><div class="zone-right"><div class="zone-value"></div><div class="zone-label">Exposition</div></div><span class="badge badge-red" style="margin-left:16px;"></span></div>
+              <div class="zone-item"><div class="zone-color" style="background:var(--accent-yellow)"></div><div class="zone-info"><div class="zone-name"></div><div class="zone-sub"></div></div><div class="zone-right"><div class="zone-value"></div><div class="zone-label">Exposition</div></div><span class="badge badge-yellow" style="margin-left:16px;"></span></div>
+              <div class="zone-item"><div class="zone-color" style="background:#eab308"></div><div class="zone-info"><div class="zone-name"></div><div class="zone-sub"></div></div><div class="zone-right"><div class="zone-value"></div><div class="zone-label">Exposition</div></div><span class="badge badge-yellow" style="margin-left:16px;"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content-section" id="climat-projection">
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Projections d'impact 2026–2030</div><div class="card-desc">Modèles prédictifs par type de risque</div></div>
+            <div class="card-body" style="padding-top:0;"><canvas id="chartProjectionsFull" height="280"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- ===== ADMINISTRATION ===== -->
+      <div class="page" id="page-admin">
+        <div class="tab-pills">
+          <span class="tab-pill active" onclick="switchTab('admin','users',this)">Gestion des utilisateurs</span>
+          <span class="tab-pill" onclick="switchTab('admin','ai',this)">Configuration IA</span>
+          <span class="tab-pill" onclick="switchTab('admin','system',this)">Paramètres système</span>
+        </div>
+
+        <!-- Onglet utilisateurs -->
+        <div class="tab-content-section active" id="admin-users">
+          <div class="card">
+            <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
+              <div><div class="card-title">Utilisateurs</div><div class="card-desc">Gestion des accès et des rôles</div></div>
+              <button class="btn btn-accent" onclick="toggleAddUser()">
+                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                Ajouter un utilisateur
+              </button>
+            </div>
+            <div class="add-user-form" id="addUserForm" style="display:none;">
+              <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text-primary);">Nouvel utilisateur</div>
+              <div class="form-row">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Nom complet</label>
+                  <input class="form-control" type="text" placeholder="Prénom Nom">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Email</label>
+                  <input class="form-control" type="email" placeholder="email@assurance.fr">
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Rôle</label>
+                  <select class="form-control">
+                    <option>Sélectionner…</option>
+                    <option>Analyste</option>
+                    <option>Responsable</option>
+                    <option>Administrateur</option>
+                  </select>
+                </div>
+                <div style="display:flex;gap:8px;align-items:flex-end;">
+                  <button class="btn btn-accent" style="flex:1;">Créer</button>
+                  <button class="btn btn-outline" onclick="toggleAddUser()">Annuler</button>
+                </div>
+              </div>
+            </div>
+            <div class="card-body" style="padding-top:0;">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Nom</th>
+                      <th>Email</th>
+                      <th>Rôle</th>
+                      <th>Statut</th>
+                      <th>Dernière connexion</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="usersTableBody">
+                    <tr>
+                      <td style="font-weight:600;"></td>
+                      <td style="color:var(--text-secondary);font-family:'DM Mono',monospace;font-size:12px;"></td>
+                      <td><span class="badge badge-blue"></span></td>
+                      <td><span class="badge badge-green"></span></td>
+                      <td style="color:var(--text-secondary);"></td>
+                      <td><div class="action-btns">
+                        <button class="btn btn-ghost btn-icon" title="Modifier"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                        <button class="btn btn-ghost btn-icon" style="color:var(--accent-red);" title="Supprimer"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <td style="font-weight:600;"></td>
+                      <td style="color:var(--text-secondary);font-family:'DM Mono',monospace;font-size:12px;"></td>
+                      <td><span class="badge badge-purple"></span></td>
+                      <td><span class="badge badge-green"></span></td>
+                      <td style="color:var(--text-secondary);"></td>
+                      <td><div class="action-btns">
+                        <button class="btn btn-ghost btn-icon" title="Modifier"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                        <button class="btn btn-ghost btn-icon" style="color:var(--accent-red);" title="Supprimer"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                      </div></td>
+                    </tr>
+                    <tr>
+                      <td style="font-weight:600;"></td>
+                      <td style="color:var(--text-secondary);font-family:'DM Mono',monospace;font-size:12px;"></td>
+                      <td><span class="badge badge-red"></span></td>
+                      <td><span class="badge badge-green"></span></td>
+                      <td style="color:var(--text-secondary);"></td>
+                      <td><div class="action-btns">
+                        <button class="btn btn-ghost btn-icon" title="Modifier"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
+                        <button class="btn btn-ghost btn-icon" style="color:var(--accent-red);" title="Supprimer"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
+                      </div></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onglet IA -->
+        <div class="tab-content-section" id="admin-ai">
+          <div class="ai-config">
+            <div class="ai-title">Configuration du moteur IA</div>
+            <div class="ai-sub">Paramètres du modèle de détection de fraude et d'analyse des risques</div>
+            <div class="ai-stat-row">
+              <div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Précision modèle fraude</div></div>
+              <div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Temps de réponse moyen</div></div>
+              <div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Modèle actif</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Paramètres du modèle</div></div>
+            <div class="card-body" style="padding-top:0;">
+              <div class="settings-row">
+                <div><div class="settings-label">Seuil de détection fraude</div><div class="settings-desc">Score minimum pour signaler un dossier suspect</div></div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                 <input class="form-control" type="range" min="0" max="100" value="70" style="width:120px;accent-color:#2e7d5e;" oninput="this.nextElementSibling.textContent=this.value+'%'">
+                  <span style="font-size:13px;font-weight:700;min-width:38px;font-family:'DM Mono',monospace;"></span>
+                </div>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-label">Apprentissage automatique</div><div class="settings-desc">Mise à jour continue du modèle avec nouveaux cas</div></div>
+                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-label">Analyse comportementale</div><div class="settings-desc">Détecter les patterns inhabituels dans les déclarations</div></div>
+                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-label">Vérification documentaire IA</div><div class="settings-desc">Analyser l'authenticité des documents soumis</div></div>
+                <div class="toggle-wrap"><div class="toggle" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+              </div>
+              <div class="settings-row" style="border-bottom:none;">
+                <div><div class="settings-label">Modèle de prédiction climatique</div><div class="settings-desc">Estimations des risques environnementaux à 5 ans</div></div>
+                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Onglet système -->
+        <div class="tab-content-section" id="admin-system">
+          <div class="card">
+            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Paramètres généraux</div></div>
+            <div class="card-body" style="padding-top:0;">
+              <div class="settings-row">
+                <div><div class="settings-label">Notifications par email</div><div class="settings-desc">Recevoir les alertes critiques par email</div></div>
+                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-label">Mode maintenance</div><div class="settings-desc">Restreindre l'accès pendant les opérations de maintenance</div></div>
+                <div class="toggle-wrap"><div class="toggle" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-label">Journalisation avancée</div><div class="settings-desc">Enregistrer toutes les actions des utilisateurs</div></div>
+                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+              </div>
+              <div class="settings-row">
+                <div><div class="settings-label">Authentification à deux facteurs</div><div class="settings-desc">Obligatoire pour tous les comptes administrateurs</div></div>
+                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+              </div>
+              <div class="settings-row" style="border-bottom:none;">
+                <div><div class="settings-label">Durée de session</div><div class="settings-desc">Déconnexion automatique après inactivité</div></div>
+                <select class="form-control" style="width:160px;">
+                  <option>30 minutes</option>
+                  <option selected>1 heure</option>
+                  <option>4 heures</option>
+                  <option>8 heures</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:16px;">
+            <button class="btn btn-accent">
+              <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              Sauvegarder
+            </button>
+            <button class="btn btn-outline">Réinitialiser</button>
+          </div>
+        </div>
+
+      </div><!-- /page-admin -->
+
+    </main>
+  </div><!-- /main-content -->
+
+</div><!-- /app -->
+
+
+<!-- ================================================================
+     SCRIPTS
+     ================================================================ -->
+<script src="/static/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const API = 'http://127.0.0.1:5000/api';
+
+/* ---- Comptes autorisés ---- */
+const USERS = [
+  { email: 'responsableagence@assurance.com',    password: 'demo123' , name: 'Molka' , role: 'responsable agence',       roleLabel: 'responsable agence',       badgeClass: 'badge-blue' },
+  { email: 'responsablesiege@assurance.com', password: 'demo123' , name: 'Sarra' ,   role: 'responsable  siège',    roleLabel: 'Responsable  siège',    badgeClass: 'badge-purple' },
+  { email: 'admin@assurance.com',       password: 'demo123', name: 'Molka & Sarra',   role: 'administrateur', roleLabel: 'Administrateur', badgeClass: 'badge-red' },
+];
+
+/* ---- État ---- */
+let currentUser = null;
+let sidebarOpen = true;
+let chartEvolution = null, chartMontants = null, chartRepartition = null;
+const pageTitles = {
+  dashboard: 'Dashboard Global',
+  sinistres: 'Analyse Sinistres',
+  fraude: 'Dashboard Fraude',
+  climat: 'Risque Climatique',
+  admin: 'Administration',
+};
+
+/* ---- Init ---- */
+document.addEventListener('DOMContentLoaded', () => {
+  const now = new Date();
+  document.getElementById('topbarDate').textContent = now.toLocaleDateString('fr-FR', {
+    weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+  });
+  ['loginEmail','loginPassword'].forEach(id => {
+    document.getElementById(id).addEventListener('keydown', e => {
+      if (e.key === 'Enter') handleLogin();
+    });
+  });
+});
+
+/* ---- Remplissage automatique des crédentials ---- */
+function fillCredentials(email, password) {
+  document.getElementById('loginEmail').value = email;
+  document.getElementById('loginPassword').value = password;
+  hideAlert();
+}
+
+/* ---- Toggle mot de passe ---- */
+function togglePassword() {
+  const input = document.getElementById('loginPassword');
+  input.type = input.type === 'password' ? 'text' : 'password';
+}
+
+/* ---- Afficher / masquer alerte ---- */
+function showAlert(msg, type = 'error') {
+  const el = document.getElementById('loginAlert');
+  document.getElementById('loginAlertMsg').textContent = msg;
+  el.className = 'login-alert show ' + type;
+}
+function hideAlert() {
+  document.getElementById('loginAlert').className = 'login-alert';
+}
+
+/* ---- Connexion via API Flask ---- */
+function handleLogin() {
+  const email    = document.getElementById('loginEmail').value.trim().toLowerCase();
+  const password = document.getElementById('loginPassword').value;
+
+  hideAlert();
+  if (!email)    { showAlert('Veuillez saisir votre adresse e-mail.'); return; }
+  if (!password) { showAlert('Veuillez saisir votre mot de passe.'); return; }
+
+  const btn     = document.getElementById('loginBtn');
+  const spinner = document.getElementById('loginSpinner');
+  const icon    = document.getElementById('loginBtnIcon');
+  const text    = document.getElementById('loginBtnText');
+  btn.disabled = true;
+  spinner.style.display = 'block';
+  icon.style.display = 'none';
+  text.textContent = 'Vérification…';
+
+  fetch(`${API}/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  })
+  .then(r => r.json())
+  .then(data => {
+    btn.disabled = false;
+    spinner.style.display = 'none';
+    icon.style.display = '';
+    text.textContent = 'Se connecter';
+
+    if (data.success) {
+      // Trouver le profil local pour roleLabel et badgeClass
+      const localUser = USERS.find(u => u.email === email) || {
+        name: data.user.nom, role: data.user.role.toLowerCase(),
+        roleLabel: data.user.role, badgeClass: 'badge-blue'
+      };
+      currentUser = localUser;
+      loginSuccess(localUser);
+    } else {
+      showAlert(data.message || 'Email ou mot de passe incorrect.');
+      document.getElementById('loginEmail').classList.add('error');
+      document.getElementById('loginPassword').classList.add('error');
+      setTimeout(() => {
+        document.getElementById('loginEmail').classList.remove('error');
+        document.getElementById('loginPassword').classList.remove('error');
+      }, 1800);
+    }
+  })
+  .catch(() => {
+    btn.disabled = false;
+    spinner.style.display = 'none';
+    icon.style.display = '';
+    text.textContent = 'Se connecter';
+    showAlert('Impossible de joindre le serveur. Vérifiez que Flask est démarré.');
+  });
+}
+
+function loginSuccess(user) {
+  document.getElementById('userName').textContent = user.name;
+  document.getElementById('userEmail').textContent = user.email;
+  const badge = document.getElementById('userRoleBadge');
+  badge.textContent = user.roleLabel;
+  badge.className = 'user-role-badge badge ' + user.badgeClass;
+  document.getElementById('topbarAvatar').textContent = user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('adminNav').style.display = user.role === 'administrateur' ? '' : 'none';
+  document.getElementById('sinistreBadge').textContent = '';
+  sessionStart = new Date();
+  document.getElementById('loginPage').style.display = 'none';
+  document.getElementById('app').classList.add('active');
+  goTo('dashboard', document.querySelector('.nav-item'));
+  loadDashboard();
+}
+
+/* ---- Déconnexion ---- */
+function logout() {
+  document.getElementById('loginPage').style.display = 'flex';
+  document.getElementById('app').classList.remove('active');
+  document.getElementById('loginEmail').value = '';
+  document.getElementById('loginPassword').value = '';
+  const btn = document.getElementById('loginBtn');
+  btn.disabled = false;
+  document.getElementById('loginSpinner').style.display = 'none';
+  document.getElementById('loginBtnIcon').style.display = '';
+  document.getElementById('loginBtnText').textContent = 'Se connecter';
+  hideAlert();
+  currentUser = null;
+}
+
+/* ================================================================
+   DASHBOARD GLOBAL — chargement des données depuis l'API
+   ================================================================ */
+async function loadDashboard() {
+  try {
+    await Promise.all([
+      loadDashboardStats(),
+      loadDashboardEvolution(),
+      loadDashboardMontants(),
+      loadDashboardRepartition(),
+      loadCarte(), // carte depuis MySQL
+    ]);
+  } catch(e) {
+    console.error('Erreur chargement dashboard:', e);
+  }
+}
+
+/* KPIs */
+async function loadDashboardStats() {
+  const res  = await fetch(`${API}/dashboard/stats`);
+  const data = await res.json();
+
+  document.getElementById('kpiSinistres').textContent = data.sinistres_en_cours.toLocaleString('fr-FR');
+  document.getElementById('kpiFraudes').textContent   = data.fraudes_suspectes.toLocaleString('fr-FR');
+  document.getElementById('kpiTaux').textContent      = data.taux_resolution + ' %';
+
+  const montant = data.montant_total_expose;
+  document.getElementById('kpiMontant').textContent =
+    montant >= 1_000_000
+      ? (montant / 1_000_000).toFixed(2) + ' M DT'
+      : montant.toLocaleString('fr-FR', { maximumFractionDigits: 0 }) + ' DT';
+}
+
+/* Graphique évolution sinistres */
+async function loadSinistres() {
+  try {
+    const [resData, resStats, resTypes] = await Promise.all([
+      fetch(`${API}/sinistres`),
+      fetch(`${API}/sinistres/stats`),
+      fetch(`${API}/sinistres/types`)   // ← nouveau
+    ]);
+    allSinistres = await resData.json();
+    const stats  = await resStats.json();
+    const types  = await resTypes.json();  // ← nouveau
+
+    // Remplir le dropdown avec les vraies valeurs
+    const filterType = document.getElementById('filterType');
+    filterType.innerHTML = '<option value="">Tous les types</option>' +
+      types.map(t => `<option value="${t}">${t}</option>`).join('');
+
+    // Stats
+    document.getElementById('statTotal').textContent    = stats.total.toLocaleString('fr-FR');
+    document.getElementById('statSuspects').textContent = stats.suspects.toLocaleString('fr-FR');
+    document.getElementById('statHaute').textContent    = stats.priorite_haute.toLocaleString('fr-FR');
+    const m = stats.montant_total;
+    document.getElementById('statMontant').textContent  =
+      m >= 1_000_000 ? (m/1_000_000).toFixed(1)+' M DT' : m.toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT';
+
+    renderSinistresTable(allSinistres);
+  } catch(e) { console.error('Erreur sinistres:', e); }
+}
+/* Graphique évolution sinistres et fraudes */
+async function loadDashboardEvolution() {
+  const res  = await fetch(`${API}/dashboard/evolution`);
+  const data = await res.json();
+
+  const labels   = data.map(d => d.mois);
+  const valeurs  = data.map(d => parseInt(d.nb_sinistres) || 0);
+
+  const ctx = document.getElementById('chartEvolution').getContext('2d');
+  if (chartEvolution instanceof Chart) chartEvolution.destroy();
+chartEvolution = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Sinistres',
+        data: valeurs,
+        backgroundColor: 'rgba(16,185,129,0.7)',
+        borderRadius: 6,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true }
+      }
+    }
+  });
+}
+/* Graphique montants exposés */
+async function loadDashboardMontants() {
+  const res  = await fetch(`${API}/dashboard/montants`);
+  const data = await res.json();
+
+  const labels  = data.map(d => d.mois);
+  const valeurs = data.map(d => parseFloat(d.montant_total) || 0);
+
+  const ctx = document.getElementById('chartMontants').getContext('2d');
+  if (chartMontants) chartMontants.destroy();
+  chartMontants = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: 'Montant (DT)',
+        data: valeurs,
+        backgroundColor: 'rgba(16,185,129,0.7)',
+        borderRadius: 6,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,0.05)' } }
+      }
+    }
+  });
+}
+
+/* Graphique répartition camembert */
+async function loadDashboardRepartition() {
+  const res  = await fetch(`${API}/dashboard/repartition`);
+  const data = await res.json();
+
+  const labels  = data.map(d => d.type || 'Autre');
+  const valeurs = data.map(d => d.total);
+  const colors  = ['#3b82f6','#ef4444','#f59e0b','#10b981','#8b5cf6','#06b6d4','#f97316','#ec4899','#6366f1','#14b8a6'];
+
+  const ctx = document.getElementById('chartRepartition').getContext('2d');
+  if (chartRepartition) chartRepartition.destroy();
+  chartRepartition = new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+      labels,
+      datasets: [{
+        data: valeurs,
+        backgroundColor: colors.slice(0, labels.length),
+        borderWidth: 2,
+        borderColor: '#fff',
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } }
+      }
+    }
+  });
+}
+
+/* ---- Navigation ---- */
+function goTo(page, el) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  if (el) el.classList.add('active');
+  document.getElementById('pageTitle').textContent = pageTitles[page] || page;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+
+  // ← Charger les données selon la page
+  if (page === 'sinistres') loadSinistres();
+  if (page === 'fraude')    loadFraude();
+  if (page === 'climat')    loadClimatique();
+  if (page === 'admin')     loadAdmin();
+  if (page === 'dashboard') loadCarte();
+}
+
+/* ---- Sidebar ---- */
+function toggleSidebar() {
+  sidebarOpen = !sidebarOpen;
+  const sidebar = document.getElementById('sidebar');
+  const main    = document.getElementById('mainContent');
+  if (sidebarOpen) {
+    sidebar.classList.remove('collapsed');
+    main.classList.remove('expanded');
+  } else {
+    sidebar.classList.add('collapsed');
+    main.classList.add('expanded');
+  }
+}
+
+/* ---- Tabs ---- */
+function switchTab(section, tab, btn) {
+  const prefix = section + '-';
+  document.querySelectorAll('[id^="' + prefix + '"]').forEach(t => t.classList.remove('active'));
+  const target = document.getElementById(prefix + tab);
+  if (target) target.classList.add('active');
+  if (btn) {
+    const pills = btn.closest('.tab-pills');
+    if (pills) pills.querySelectorAll('.tab-pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+  }
+}
+
+/* ---- Toggle switch ---- */
+function toggleSwitch(el) { el.classList.toggle('on'); }
+
+/* ---- Ajouter utilisateur ---- */
+function toggleAddUser() {
+  const form = document.getElementById('addUserForm');
+  form.style.display = form.style.display === 'none' ? 'block' : 'none';
+}
+
+/* ================================================================
+   ANALYSE SINISTRES
+   ================================================================ */
+let allSinistres = [];
+
+async function loadSinistres() {
+  try {
+    const [resData, resStats, resTypes] = await Promise.all([
+      fetch(`${API}/sinistres`),
+      fetch(`${API}/sinistres/stats`),
+      fetch(`${API}/sinistres/types`)
+    ]);
+    allSinistres = await resData.json();
+    const stats  = await resStats.json();
+    const types  = await resTypes.json();
+
+    // Remplir dropdown types avec vraies valeurs
+    const filterType = document.getElementById('filterType');
+    filterType.innerHTML = '<option value="">Tous les types</option>' +
+      types.map(t => `<option value="${t}">${t}</option>`).join('');
+
+    // Remplir dropdown statuts
+    const filterStatut = document.getElementById('filterStatut');
+    filterStatut.innerHTML = `<option value="">Tous les statuts</option>
+      <option value="En cours">En cours</option>
+      <option value="Cloture">Clôturé</option>
+      <option value="Ouvert">Ouvert</option>
+      <option value="Regle">Réglé</option>`;
+
+    document.getElementById('statTotal').textContent    = stats.total.toLocaleString('fr-FR');
+    document.getElementById('statSuspects').textContent = stats.suspects.toLocaleString('fr-FR');
+    document.getElementById('statHaute').textContent    = stats.priorite_haute.toLocaleString('fr-FR');
+    const m = stats.montant_total;
+    document.getElementById('statMontant').textContent  =
+      m >= 1_000_000 ? (m/1_000_000).toFixed(1)+' M DT' : m.toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT';
+
+    renderSinistresTable(allSinistres);
+  } catch(e) { console.error('Erreur sinistres:', e); }
+}
+
+function renderSinistresTable(data) {
+  const tbody = document.getElementById('sinistresTableBody');
+  if (!data.length) {
+    tbody.innerHTML = '<tr class="empty-row"><td colspan="10">Aucun sinistre à afficher</td></tr>';
+    return;
+  }
+  tbody.innerHTML = data.slice(0,100).map(s => `
+    <tr>
+      <td style="font-weight:600;">#${s.num_sinistre}</td>
+      <td>${s.date_survenance ? s.date_survenance.substring(0,10) : '—'}</td>
+      <td>${s.assure || '—'}</td>
+      <td>${s.cause_exacte || '—'}</td>
+      <td style="font-family:'DM Mono',monospace;">${s.montant_sap ? Number(s.montant_sap).toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT' : '—'}</td>
+      <td><span style="font-weight:600;color:${s.indicateur_fraude?'var(--accent-red)':'var(--accent-green)'};">${s.indicateur_fraude ? '⚠ Suspect' : '✓ Normal'}</span></td>
+      <td><span class="badge ${s.statut_sinistre==='En cours'?'badge-yellow':s.statut_sinistre==='Cloture'?'badge-blue':'badge-green'}">${s.statut_sinistre||'—'}</span></td>
+      <td><span class="badge ${s.indicateur_fraude?'badge-red':'badge-blue'}">${s.indicateur_fraude?'Haute':'Normale'}</span></td>
+      <td>${s.lieu_sinistre_gov || '—'}</td>
+      <td><button class="btn btn-sm" style="padding:4px 10px;font-size:11px;" onclick="voirSinistre(${s.num_sinistre})">Voir</button></td>
+    </tr>`).join('');
+}
+
+/* ================================================================
+   DASHBOARD FRAUDE
+   ================================================================ */
+let chartFraudeTendance = null, chartFraudeTypes = null, chartFraudeZones = null;
+
+async function loadFraude() {
+  try {
+    await Promise.all([loadFraudeStats(), loadFraudeTendance(), loadFraudeTypes(), loadFraudeZones(), loadFraudeSurveillance()]);
+  } catch(e) { console.error('Erreur fraude:', e); }
+}
+
+async function loadFraudeStats() {
+  const res = await fetch(`${API}/fraudes/stats`);
+  const data = await res.json();
+  document.getElementById('fraudeKpiTotal').textContent   = data.total_fraudes.toLocaleString('fr-FR');
+  document.getElementById('fraudeKpiTaux').textContent    = data.taux_detection + ' %';
+  document.getElementById('fraudeKpiReseaux').textContent = data.reseaux_identifies;
+  const m = data.montant_economise;
+  document.getElementById('fraudeKpiMontant').textContent =
+    m >= 1_000_000 ? (m/1_000_000).toFixed(2)+' M DT' : m.toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT';
+}
+
+async function loadFraudeTendance() {
+  const res = await fetch(`${API}/fraudes/tendance`);
+  const data = await res.json();
+  const ctx = document.getElementById('chartFraudeTendance').getContext('2d');
+  if (chartFraudeTendance) chartFraudeTendance.destroy();
+  chartFraudeTendance = new Chart(ctx, {
+    type: 'bar',
+    data: { labels: data.map(d=>d.mois), datasets: [
+      { label:'Détectées',  data: data.map(d=>d.nb_detectees),  backgroundColor:'rgba(239,68,68,0.7)', borderRadius:4 },
+      { label:'Confirmées', data: data.map(d=>d.nb_confirmees), backgroundColor:'rgba(245,158,11,0.7)', borderRadius:4 },
+    ]},
+    options: { responsive:true, plugins:{legend:{position:'top'}}, scales:{x:{grid:{display:false}},y:{beginAtZero:true}} }
+  });
+}
+
+async function loadFraudeTypes() {
+  const res = await fetch(`${API}/fraudes/types`);
+  const data = await res.json();
+  const colors = ['#ef4444','#f59e0b','#8b5cf6','#3b82f6','#10b981','#06b6d4'];
+  const ctx = document.getElementById('chartFraudeTypes').getContext('2d');
+  if (chartFraudeTypes) chartFraudeTypes.destroy();
+  chartFraudeTypes = new Chart(ctx, {
+    type: 'doughnut',
+    data: { labels: data.map(d=>d.type_fraude), datasets: [{ data: data.map(d=>d.total), backgroundColor:colors, borderWidth:2, borderColor:'#fff' }] },
+    options: { responsive:true, plugins:{legend:{display:false}} }
+  });
+  const list = document.getElementById('fraudePatternsList');
+  if(list) list.innerHTML = data.map((d,i)=>`
+    <div class="pattern-item">
+      <div class="pattern-dot" style="background:${colors[i]||'#999'}"></div>
+      <span class="pattern-label">${d.type_fraude}</span>
+      <span class="pattern-val">${d.total}</span>
+    </div>`).join('');
+}
+
+async function loadFraudeZones() {
+  const res = await fetch(`${API}/fraudes/zones`);
+  const data = await res.json();
+  const ctx = document.getElementById('chartFraudeZones').getContext('2d');
+  if (chartFraudeZones) chartFraudeZones.destroy();
+  chartFraudeZones = new Chart(ctx, {
+    type: 'bar',
+    data: { labels: data.map(d=>d.gouvernorat), datasets: [{ label:'Cas', data:data.map(d=>d.nb_cas), backgroundColor:'rgba(139,92,246,0.7)', borderRadius:4 }] },
+    options: { indexAxis:'y', responsive:true, plugins:{legend:{display:false}}, scales:{x:{beginAtZero:true},y:{grid:{display:false}}} }
+  });
+}
+
+async function loadFraudeSurveillance() {
+  const res = await fetch(`${API}/fraudes/surveillance`);
+  const data = await res.json();
+  const tbody = document.getElementById('surveillanceTableBody');
+  if(!tbody) return;
+  if(!data.length) { tbody.innerHTML='<tr class="empty-row"><td colspan="5">Aucun dossier en attente</td></tr>'; return; }
+  tbody.innerHTML = data.map(d=>`
+    <tr>
+      <td style="font-weight:600;">#${d.num_sinistre}</td>
+      <td>${d.type_fraude||'—'}</td>
+      <td>${d.montant_sauvegarde ? Number(d.montant_sauvegarde).toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT':'—'}</td>
+      <td style="font-weight:600;color:var(--accent-red);">${d.score_fraude ? Number(d.score_fraude).toFixed(0)+'%':'—'}</td>
+      <td><span class="badge badge-yellow">${d.statut_validation}</span></td>
+    </tr>`).join('');
+}
+
+/* ================================================================
+   RISQUE CLIMATIQUE
+   ================================================================ */
+let chartCatnat=null, chartProjections=null, chartProjectionsFull=null;
+
+async function loadClimatique() {
+  try { await Promise.all([loadClimatStats(), loadCatnat(), loadClimatZones()]); }
+  catch(e) { console.error('Erreur climatique:', e); }
+}
+
+async function loadClimatStats() {
+  const res = await fetch(`${API}/climatique/stats`);
+  const data = await res.json();
+  const exp = data.exposition_totale;
+  document.getElementById('climatKpiExposition').textContent =
+    exp >= 1_000_000 ? (exp/1_000_000).toFixed(1)+' M DT' : exp.toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT';
+  document.getElementById('climatKpiSinistres').textContent = data.sinistres_climatiques.toLocaleString('fr-FR');
+  document.getElementById('climatKpiZones').textContent     = data.zones_risque_eleve;
+  document.getElementById('climatKpiIndice').textContent    = data.indice_risque_moyen + ' mm';
+}
+
+async function loadCatnat() {
+  const res = await fetch(`${API}/climatique/catastrophes`);
+  const data = await res.json();
+  const ctx1 = document.getElementById('chartCatnat').getContext('2d');
+  if(chartCatnat) chartCatnat.destroy();
+  chartCatnat = new Chart(ctx1, {
+    type:'bar', data:{labels:data.map(d=>d.mois),datasets:[{label:'Catastrophes',data:data.map(d=>d.nb_evenements),backgroundColor:'rgba(6,182,212,0.7)',borderRadius:4}]},
+    options:{responsive:true,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{beginAtZero:true}}}
+  });
+  const ctx2 = document.getElementById('chartProjections').getContext('2d');
+  if(chartProjections) chartProjections.destroy();
+  chartProjections = new Chart(ctx2,{type:'line',data:{labels:['2026','2027','2028','2029','2030'],datasets:[
+    {label:'Inondations',data:[12,15,18,22,28],borderColor:'#3b82f6',tension:0.4,fill:false},
+    {label:'Chaleur',data:[8,11,14,19,25],borderColor:'#ef4444',tension:0.4,fill:false},
+  ]},options:{responsive:true,plugins:{legend:{position:'top'}}}});
+  const ctx3 = document.getElementById('chartProjectionsFull').getContext('2d');
+  if(chartProjectionsFull) chartProjectionsFull.destroy();
+  chartProjectionsFull = new Chart(ctx3,{type:'line',data:{labels:['2026','2027','2028','2029','2030'],datasets:[
+    {label:'Inondations',data:[12,15,18,22,28],borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,0.1)',tension:0.4,fill:true},
+    {label:'Vague chaleur',data:[8,11,14,19,25],borderColor:'#ef4444',backgroundColor:'rgba(239,68,68,0.1)',tension:0.4,fill:true},
+    {label:'Tempête',data:[5,7,9,12,16],borderColor:'#8b5cf6',backgroundColor:'rgba(139,92,246,0.1)',tension:0.4,fill:true},
+  ]},options:{responsive:true,plugins:{legend:{position:'top'}}}});
+}
+
+async function loadClimatZones() {
+  const res = await fetch(`${API}/climatique/zones`);
+  const data = await res.json();
+  const badgeColors=['badge-red','badge-yellow','badge-blue'];
+  const niveaux=['Élevé','Moyen','Faible'];
+  const dotColors=['var(--accent-red)','var(--accent-yellow)','#eab308'];
+  const list = document.getElementById('climatZonesList');
+  if(!list) return;
+  list.innerHTML = data.map((z,i)=>`
+    <div class="zone-item">
+      <div class="zone-color" style="background:${dotColors[i%3]}"></div>
+      <div class="zone-info"><div class="zone-name">${z.gouvernorat}</div><div class="zone-sub">${z.nb_inondation} inondations · ${z.nb_chaleur} vagues</div></div>
+      <div class="zone-right"><div class="zone-value">${Number(z.precipitation_moy).toFixed(1)} mm</div><div class="zone-label">Précipitation moy.</div></div>
+      <span class="badge ${badgeColors[i%3]}" style="margin-left:16px;">${niveaux[i%3]}</span>
+    </div>`).join('');
+}
+
+/* ================================================================
+   ADMINISTRATION
+   ================================================================ */
+async function loadAdmin() {
+  try {
+    const [resUsers, resStats] = await Promise.all([fetch(`${API}/admin/users`), fetch(`${API}/admin/system-stats`)]);
+    const users = await resUsers.json();
+    const stats = await resStats.json();
+    const roleClass = {'Administrateur':'badge-red','Responsable Agence':'badge-blue','Responsable Siège':'badge-purple'};
+    const tbody = document.getElementById('usersTableBody');
+    if(tbody) tbody.innerHTML = users.map(u=>`
+      <tr>
+        <td style="font-weight:600;">${u.nom}</td>
+        <td>${u.email}</td>
+        <td><span class="badge ${roleClass[u.role]||'badge-blue'}">${u.role}</span></td>
+        <td><span class="badge badge-green">${u.statut}</span></td>
+        <td style="color:var(--text-secondary);">${u.derniere_connexion}</td>
+        <td><div style="display:flex;gap:8px;">
+          <button class="btn btn-sm" style="padding:4px 10px;font-size:11px;">✏ Éditer</button>
+          <button class="btn btn-sm" style="padding:4px 10px;font-size:11px;background:var(--accent-red);color:#fff;border-color:var(--accent-red);">🗑</button>
+        </div></td>
+      </tr>`).join('');
+  } catch(e) { console.error('Erreur admin:', e); }
+}
+
+/* ================================================================
+   FILTRE SINISTRES
+   ================================================================ */
+function filterSinistres() {
+  const search = document.querySelector('.search-input')?.value.toLowerCase() || '';
+  const type   = document.getElementById('filterType')?.value || '';
+  const statut = document.getElementById('filterStatut')?.value || '';
+  const prio   = document.getElementById('filterPrio')?.value || '';
+
+  let filtered = allSinistres.filter(s => {
+    const matchSearch = !search ||
+      String(s.num_sinistre).includes(search) ||
+      (s.assure||'').toLowerCase().includes(search) ||
+      (s.cause_exacte||'').toLowerCase().includes(search) ||
+      (s.lieu_sinistre_gov||'').toLowerCase().includes(search);
+    const matchType   = !type   || (s.cause_exacte||'') === type;
+    const matchStatut = !statut || (s.statut_sinistre||'') === statut;
+    const matchPrio   = !prio   ||
+      (prio === 'Haute'   &&  s.indicateur_fraude) ||
+      (prio === 'Normale' && !s.indicateur_fraude);
+    return matchSearch && matchType && matchStatut && matchPrio;
+  });
+  renderSinistresTable(filtered);
+}
+
+/* ================================================================
+   MODAL VOIR SINISTRE
+   ================================================================ */
+function voirSinistre(num) {
+  const s = allSinistres.find(x => x.num_sinistre == num);
+  if (!s) return;
+  document.getElementById('modal-title').textContent = 'Sinistre #' + s.num_sinistre;
+  const rows = [
+    ['N° Sinistre',   '#' + s.num_sinistre],
+    ['Date survenance', s.date_survenance ? s.date_survenance.substring(0,10) : '—'],
+    ['Assuré',        s.assure || '—'],
+    ['Type / Cause',  s.cause_exacte || '—'],
+    ['Montant (SAP)', s.montant_sap ? Number(s.montant_sap).toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT' : '—'],
+    ['Statut',        s.statut_sinistre || '—'],
+    ['Zone',          s.lieu_sinistre_gov || '—'],
+    ['Fraude suspecte', s.indicateur_fraude ? '⚠ Oui' : '✓ Non'],
+  ];
+  document.getElementById('modal-content').innerHTML =
+    rows.map(([l,v]) => `<div class="modal-row"><span class="modal-label">${l}</span><span class="modal-value">${v}</span></div>`).join('');
+  document.getElementById('sinistre-modal').classList.add('open');
+}
+
+/* ================================================================
+   PANELS TOPBAR — Notifications / Recherche / Profil
+   ================================================================ */
+let sessionStart = null;
+
+function togglePanel(id, e) {
+  if(e) e.stopPropagation();
+  const panels = ['notifPanel','searchPanel','profilePanel'];
+  panels.forEach(p => {
+    if(p !== id) document.getElementById(p).classList.remove('open');
+  });
+  const panel = document.getElementById(id);
+  const wasOpen = panel.classList.contains('open');
+  panel.classList.toggle('open');
+  if(!wasOpen) {
+    if(id === 'notifPanel') refreshNotifPanel();
+    if(id === 'searchPanel') {
+      setTimeout(() => document.getElementById('searchPanelInput').focus(), 50);
+    }
+    if(id === 'profilePanel') refreshProfilePanel();
+  }
+}
+
+function closePanel(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+// Fermer panels en cliquant ailleurs
+document.addEventListener('click', function(e) {
+  ['notifPanel','searchPanel','profilePanel'].forEach(id => {
+    const panel = document.getElementById(id);
+    if(panel && panel.classList.contains('open') && !panel.contains(e.target)) {
+      panel.classList.remove('open');
+    }
+  });
+});
+
+/* ---- Notifications ---- */
+async function refreshNotifPanel() {
+  try {
+    const [resStats, resClimat, resFraude] = await Promise.all([
+      fetch(`${API}/dashboard/stats`),
+      fetch(`${API}/climatique/stats`),
+      fetch(`${API}/fraudes/stats`)
+    ]);
+    const stats  = await resStats.json();
+    const climat = await resClimat.json();
+    const fraude = await resFraude.json();
+
+    document.getElementById('notifList').innerHTML = `
+      <div class="notif-item" onclick="goTo('fraude',null);closePanel('notifPanel')">
+        <div class="notif-icon red"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+        <div class="notif-text"><div class="notif-title">${stats.fraudes_suspectes} fraudes en attente</div><div class="notif-sub">Nécessitent une validation</div></div>
+        ${stats.fraudes_suspectes > 0 ? '<div class="notif-unread"></div>' : ''}
+      </div>
+      <div class="notif-item" onclick="goTo('sinistres',null);closePanel('notifPanel')">
+        <div class="notif-icon yellow"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <div class="notif-text"><div class="notif-title">${stats.sinistres_en_cours} sinistres en cours</div><div class="notif-sub">Montant exposé : ${stats.montant_total_expose >= 1000000 ? (stats.montant_total_expose/1000000).toFixed(1)+' M DT' : Number(stats.montant_total_expose).toLocaleString('fr-FR')+' DT'}</div></div>
+        ${stats.sinistres_en_cours > 0 ? '<div class="notif-unread"></div>' : ''}
+      </div>
+      <div class="notif-item" onclick="goTo('climat',null);closePanel('notifPanel')">
+        <div class="notif-icon blue"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div class="notif-text"><div class="notif-title">${climat.zones_risque_eleve} zones à risque élevé</div><div class="notif-sub">${climat.sinistres_climatiques} sinistres climatiques recensés</div></div>
+      </div>
+      <div class="notif-item" onclick="goTo('dashboard',null);closePanel('notifPanel')">
+        <div class="notif-icon green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <div class="notif-text"><div class="notif-title">Taux de résolution : ${stats.taux_resolution} %</div><div class="notif-sub">${fraude.taux_detection} % taux de détection fraude</div></div>
+      </div>`;
+
+    // badge rouge si fraudes en attente
+    document.getElementById('notifDot').style.display = stats.fraudes_suspectes > 0 ? '' : 'none';
+  } catch(e) { console.error('Notif error:', e); }
+}
+
+/* ---- Recherche globale ---- */
+function doGlobalSearch(q) {
+  const container = document.getElementById('searchResults');
+  q = q.trim().toLowerCase();
+  if(!q) { container.innerHTML = '<div class="search-empty">Tapez pour rechercher…</div>'; return; }
+  if(!allSinistres || !allSinistres.length) {
+    container.innerHTML = '<div class="search-empty">Chargez la page Sinistres d\'abord pour activer la recherche globale.</div>';
+    return;
+  }
+  const results = allSinistres.filter(s =>
+    String(s.num_sinistre).includes(q) ||
+    (s.assure||'').toLowerCase().includes(q) ||
+    (s.cause_exacte||'').toLowerCase().includes(q) ||
+    (s.lieu_sinistre_gov||'').toLowerCase().includes(q)
+  ).slice(0,8);
+
+  if(!results.length) { container.innerHTML = '<div class="search-empty">Aucun résultat pour "'+q+'"</div>'; return; }
+  container.innerHTML = '<div class="search-results">' + results.map(s => `
+    <div class="search-result-item" onclick="closePanel('searchPanel');goTo('sinistres',null);setTimeout(()=>voirSinistre(${s.num_sinistre}),600)">
+      <span class="search-result-num">#${s.num_sinistre}</span>
+      <div class="search-result-info">
+        <div class="search-result-title">${s.assure||'—'} — ${s.cause_exacte||'—'}</div>
+        <div class="search-result-sub">${s.lieu_sinistre_gov||'—'} · ${s.statut_sinistre||'—'} · ${s.montant_sap ? Number(s.montant_sap).toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT' : '—'}</div>
+      </div>
+      <span style="font-size:11px;color:${s.indicateur_fraude?'#ef4444':'#10b981'};">${s.indicateur_fraude?'⚠':'✓'}</span>
+    </div>`).join('') + '</div>';
+}
+
+/* ---- Profil ---- */
+function refreshProfilePanel() {
+  if(!currentUser) return;
+  const initials = currentUser.name.split(' ').map(n=>n[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('profileAvatarBig').textContent = initials;
+  document.getElementById('profileName').textContent      = currentUser.name;
+  document.getElementById('profileEmail').textContent     = currentUser.email;
+  document.getElementById('profileRole').textContent      = currentUser.roleLabel;
+  const badge = document.getElementById('profileBadge');
+  badge.textContent  = currentUser.roleLabel;
+  badge.className    = 'badge ' + currentUser.badgeClass;
+  if(!sessionStart) sessionStart = new Date();
+  const diff = Math.floor((new Date() - sessionStart) / 60000);
+  document.getElementById('profileSession').textContent = diff < 1 ? 'Moins d\'1 min' : diff + ' min';
+}
+
+
+function closeSinistreModal(e) {
+  if (e.target === document.getElementById('sinistre-modal'))
+    document.getElementById('sinistre-modal').classList.remove('open');
+}
+
+/* ================================================================
+   CARTE DES RISQUES — Leaflet + données MySQL
+   ================================================================ */
+let leafletMap = null;
+let geojsonLayer = null;
+let carteGovs = [];
+let carteMetric = 'sinistres';
+
+const cartePalettes = {
+  sinistres: ['#EAF3DE','#C0DD97','#639922','#27500A','#173404'],
+  cout:      ['#E6F1FB','#85B7EB','#378ADD','#185FA5','#042C53'],
+  fraude:    ['#FAEEDA','#EF9F27','#BA7517','#854F0B','#412402'],
+  risque:    ['#FCEBEB','#F09595','#E24B4A','#A32D2D','#501313'],
+};
+const carteFmts = {
+  sinistres: v => Number(v).toLocaleString('fr-FR') + ' sinistres',
+  cout:      v => Number(v).toLocaleString('fr-FR') + ' DT',
+  fraude:    v => parseFloat(v).toFixed(2) + '%',
+  risque:    v => v + ' / 100',
+};
+
+// ── GeoJSON Tunisie embarqué (pas de dépendance externe) ──
+const TUNISIA_GEOJSON = {"type":"FeatureCollection","features":[
+  {"type":"Feature","properties":{"name":"Ariana"},"geometry":{"type":"Polygon","coordinates":[[[10.1,36.86],[10.18,36.84],[10.24,36.87],[10.28,36.92],[10.23,36.98],[10.17,36.99],[10.09,36.96],[10.06,36.91],[10.1,36.86]]]}},
+  {"type":"Feature","properties":{"name":"Béja"},"geometry":{"type":"Polygon","coordinates":[[[8.7,36.5],[9.1,36.5],[9.3,36.7],[9.2,37.1],[8.9,37.2],[8.6,37.0],[8.5,36.8],[8.7,36.5]]]}},
+  {"type":"Feature","properties":{"name":"Ben Arous"},"geometry":{"type":"Polygon","coordinates":[[[10.1,36.7],[10.28,36.7],[10.35,36.78],[10.32,36.88],[10.22,36.87],[10.15,36.82],[10.1,36.7]]]}},
+  {"type":"Feature","properties":{"name":"Bizerte"},"geometry":{"type":"Polygon","coordinates":[[[9.3,37.1],[9.8,37.0],[10.0,37.05],[10.18,37.15],[10.1,37.3],[9.85,37.55],[9.5,37.5],[9.2,37.4],[9.3,37.1]]]}},
+  {"type":"Feature","properties":{"name":"Gabès"},"geometry":{"type":"Polygon","coordinates":[[[8.7,33.5],[9.3,33.5],[9.5,33.7],[9.4,34.0],[9.1,34.2],[8.8,34.1],[8.6,33.8],[8.7,33.5]]]}},
+  {"type":"Feature","properties":{"name":"Gafsa"},"geometry":{"type":"Polygon","coordinates":[[[7.9,34.0],[8.6,33.8],[8.8,34.1],[8.7,34.5],[8.5,34.7],[8.0,34.6],[7.7,34.4],[7.9,34.0]]]}},
+  {"type":"Feature","properties":{"name":"Jendouba"},"geometry":{"type":"Polygon","coordinates":[[[8.3,36.5],[8.7,36.5],[8.6,37.0],[8.5,37.2],[8.2,37.15],[8.0,36.9],[8.1,36.6],[8.3,36.5]]]}},
+  {"type":"Feature","properties":{"name":"Kairouan"},"geometry":{"type":"Polygon","coordinates":[[[9.1,35.2],[9.7,35.2],[9.9,35.5],[9.8,36.0],[9.5,36.2],[9.2,36.1],[9.0,35.7],[9.1,35.2]]]}},
+  {"type":"Feature","properties":{"name":"Kasserine"},"geometry":{"type":"Polygon","coordinates":[[[8.0,34.6],[8.5,34.7],[8.7,35.0],[8.6,35.5],[8.3,35.6],[7.9,35.4],[7.7,35.0],[8.0,34.6]]]}},
+  {"type":"Feature","properties":{"name":"Kébili"},"geometry":{"type":"Polygon","coordinates":[[[8.5,32.7],[9.2,32.7],[9.5,33.2],[9.3,33.5],[8.7,33.5],[8.5,33.2],[8.3,33.0],[8.5,32.7]]]}},
+  {"type":"Feature","properties":{"name":"Le Kef"},"geometry":{"type":"Polygon","coordinates":[[[8.3,35.9],[8.7,36.0],[8.9,36.2],[8.8,36.5],[8.5,36.5],[8.3,36.4],[8.1,36.1],[8.3,35.9]]]}},
+  {"type":"Feature","properties":{"name":"Mahdia"},"geometry":{"type":"Polygon","coordinates":[[[10.3,35.0],[10.6,35.1],[10.75,35.3],[10.6,35.6],[10.4,35.65],[10.25,35.45],[10.3,35.0]]]}},
+  {"type":"Feature","properties":{"name":"Manouba"},"geometry":{"type":"Polygon","coordinates":[[[9.85,36.75],[10.1,36.7],[10.1,36.86],[10.06,36.91],[9.93,36.93],[9.85,36.87],[9.85,36.75]]]}},
+  {"type":"Feature","properties":{"name":"Médenine"},"geometry":{"type":"Polygon","coordinates":[[[9.5,32.2],[10.3,32.2],[10.5,33.0],[10.2,33.3],[9.5,33.2],[9.2,32.7],[9.5,32.2]]]}},
+  {"type":"Feature","properties":{"name":"Monastir"},"geometry":{"type":"Polygon","coordinates":[[[10.5,35.6],[10.75,35.5],[10.85,35.7],[10.82,35.9],[10.65,35.95],[10.5,35.8],[10.5,35.6]]]}},
+  {"type":"Feature","properties":{"name":"Nabeul"},"geometry":{"type":"Polygon","coordinates":[[[10.35,36.5],[10.6,36.4],[10.75,36.5],[10.8,36.8],[10.75,37.0],[10.55,37.05],[10.28,36.92],[10.3,36.7],[10.35,36.5]]]}},
+  {"type":"Feature","properties":{"name":"Sfax"},"geometry":{"type":"Polygon","coordinates":[[[9.5,34.2],[10.1,34.1],[10.3,34.4],[10.4,34.8],[10.3,35.0],[10.0,35.1],[9.7,35.1],[9.5,34.7],[9.5,34.2]]]}},
+  {"type":"Feature","properties":{"name":"Sidi Bouzid"},"geometry":{"type":"Polygon","coordinates":[[[8.7,34.5],[9.2,34.5],[9.4,34.8],[9.3,35.2],[9.0,35.3],[8.6,35.2],[8.5,34.9],[8.7,34.5]]]}},
+  {"type":"Feature","properties":{"name":"Siliana"},"geometry":{"type":"Polygon","coordinates":[[[8.8,36.0],[9.2,36.0],[9.3,36.2],[9.2,36.5],[8.9,36.55],[8.6,36.45],[8.7,36.1],[8.8,36.0]]]}},
+  {"type":"Feature","properties":{"name":"Sousse"},"geometry":{"type":"Polygon","coordinates":[[[10.2,35.7],[10.5,35.6],[10.5,35.8],[10.65,35.95],[10.55,36.2],[10.35,36.3],[10.15,36.15],[10.2,35.7]]]}},
+  {"type":"Feature","properties":{"name":"Tataouine"},"geometry":{"type":"Polygon","coordinates":[[[9.0,30.5],[10.2,30.5],[10.5,31.5],[10.3,32.2],[9.5,32.2],[9.0,31.5],[9.0,30.5]]]}},
+  {"type":"Feature","properties":{"name":"Tozeur"},"geometry":{"type":"Polygon","coordinates":[[[7.9,33.5],[8.5,33.4],[8.5,33.8],[8.3,34.0],[7.9,33.9],[7.7,33.7],[7.9,33.5]]]}},
+  {"type":"Feature","properties":{"name":"Tunis"},"geometry":{"type":"Polygon","coordinates":[[[10.09,36.96],[10.17,36.99],[10.23,36.98],[10.28,36.92],[10.32,36.88],[10.28,37.05],[10.2,37.1],[10.06,37.05],[10.09,36.96]]]}},
+  {"type":"Feature","properties":{"name":"Zaghouan"},"geometry":{"type":"Polygon","coordinates":[[[9.9,36.0],[10.2,36.0],[10.3,36.2],[10.28,36.5],[10.0,36.55],[9.8,36.4],[9.8,36.15],[9.9,36.0]]]}}
+]};
+
+function carteNormalize(str) {
+  return (str || '').toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[^a-z0-9]/g,'');
+}
+
+function carteGetIdx(val, arr) {
+  const mn = Math.min(...arr), mx = Math.max(...arr);
+  if(mx === mn) return 2;
+  return Math.min(4, Math.floor((val - mn) / (mx - mn) * 5));
+}
+function carteGetColor(val, arr, metric) {
+  return cartePalettes[metric][carteGetIdx(val, arr)];
+}
+
+async function loadCarte() {
+  try {
+    // 1. Charger données MySQL
+    const res = await fetch(`${API}/dashboard/carte`);
+    carteGovs = await res.json();
+
+    // 2. Initialiser Leaflet une seule fois
+    if (!leafletMap) {
+      leafletMap = L.map('leaflet-map', {
+        center: [33.8, 9.5],
+        zoom: 6,
+        zoomControl: true,
+        scrollWheelZoom: true,
+      });
+      // Tuiles satellite ESRI (fond)
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, Maxar, Earthstar Geographics',
+        maxZoom: 18,
+      }).addTo(leafletMap);
+      // Overlay labels villes/routes
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+        attribution: '',
+        maxZoom: 18,
+        opacity: 0.65,
+      }).addTo(leafletMap);
+    }
+
+    // 3. Utiliser GeoJSON embarqué (plus de dépendance externe)
+    renderCarteLeaflet(TUNISIA_GEOJSON, carteMetric);
+
+  } catch(e) {
+    console.error('Carte Leaflet error:', e);
+    document.getElementById('leaflet-map').innerHTML =
+      '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#9ca3af;font-size:13px;">Erreur chargement carte — vérifiez que Flask est démarré</div>';
+  }
+}
+
+// Coordonnées centrales de chaque gouvernorat tunisien
+const GOV_CENTERS = {
+  'ariana':      [36.87, 10.17],
+  'beja':        [36.73,  9.18],
+  'benares':     [37.27, 10.05],
+  'benarous':    [37.27, 10.05],
+  'bizerte':     [37.27, 9.87],
+  'gabes':       [33.88, 9.98],
+  'gafsa':       [34.43, 8.78],
+  'jendouba':    [36.50, 8.78],
+  'kairouan':    [35.68, 9.57],
+  'kasserine':   [35.17, 8.83],
+  'kebili':      [33.70, 8.97],
+  'kef':         [36.18, 8.71],
+  'mahdia':      [35.50, 11.05],
+  'manouba':     [36.81, 9.98],
+  'medenine':    [33.35, 10.50],
+  'monastir':    [35.78, 10.83],
+  'nabeul':      [36.45, 10.73],
+  'sfax':        [34.74, 10.76],
+  'sidibouz':    [35.03, 9.48],
+  'sidibouzid':  [35.03, 9.48],
+  'siliana':     [36.09, 9.37],
+  'sousse':      [35.83, 10.64],
+  'tataouine':   [31.00, 10.45],
+  'tozeur':      [33.92, 8.13],
+  'tunis':       [36.82, 10.18],
+  'zaghouan':    [36.40, 10.14],
+};
+
+function getGovCenter(name) {
+  const key = carteNormalize(name);
+  if (GOV_CENTERS[key]) return GOV_CENTERS[key];
+  // Recherche partielle
+  for (const [k, v] of Object.entries(GOV_CENTERS)) {
+    if (k.includes(key) || key.includes(k)) return v;
+  }
+  return null;
+}
+
+function renderCarteLeaflet(geoData, metric) {
+  if (!leafletMap) return;
+
+  // Nettoyer couche précédente (GeoJSON contours + cercles)
+  if (geojsonLayer) { leafletMap.removeLayer(geojsonLayer); }
+  if (window._circleLayer) {
+    window._circleLayer.forEach(c => leafletMap.removeLayer(c));
+  }
+  window._circleLayer = [];
+
+  // Construire index données MySQL par nom gouvernorat (normalisé)
+  const dataMap = {};
+  carteGovs.forEach(g => {
+    dataMap[carteNormalize(g.gouvernorat)] = g;
+  });
+
+  // Valeurs pour calcul couleurs ET taille des cercles
+  const allVals = carteGovs.map(g =>
+    metric === 'risque'
+      ? Math.min(100, Math.round(g.nb_sinistres / 30 + parseFloat(g.taux_fraude) * 8))
+      : metric === 'cout' ? g.cout_moyen
+      : metric === 'fraude' ? parseFloat(g.taux_fraude)
+      : g.nb_sinistres
+  );
+  const maxVal = Math.max(...allVals) || 1;
+  const minVal = Math.min(...allVals) || 0;
+
+  // 1. Afficher les contours des gouvernorats (transparents, juste le tracé)
+  geojsonLayer = L.geoJSON(geoData, {
+    style: () => ({
+      fillColor: 'transparent',
+      fillOpacity: 0,
+      color: 'rgba(255,255,255,0.35)',
+      weight: 1.0,
+    }),
+    onEachFeature: (feature, layer) => {
+      const name = feature.properties.name || feature.properties.Name_En || '';
+      const key = carteNormalize(name);
+      const d = dataMap[key] || Object.entries(dataMap).find(([k]) => k.includes(key) || key.includes(k))?.[1];
+      if (d) {
+        layer.on('click', () => showCarteDetail(d, name));
+      }
+    }
+  }).addTo(leafletMap);
+
+  // 2. Ajouter un cercle proportionnel sur chaque gouvernorat
+  carteGovs.forEach(g => {
+    const center = getGovCenter(g.gouvernorat);
+    if (!center) return;
+
+    const val = metric === 'risque'
+      ? Math.min(100, Math.round(g.nb_sinistres / 30 + parseFloat(g.taux_fraude) * 8))
+      : metric === 'cout' ? g.cout_moyen
+      : metric === 'fraude' ? parseFloat(g.taux_fraude)
+      : g.nb_sinistres;
+
+    const color = carteGetColor(val, allVals, metric);
+
+    // Rayon proportionnel : min 8000m, max 45000m
+    const ratio = maxVal > minVal ? (val - minVal) / (maxVal - minVal) : 0.5;
+    const radius = 8000 + ratio * 37000;
+
+    const circle = L.circle(center, {
+      radius: radius,
+      fillColor: color,
+      fillOpacity: 0.80,
+      color: '#fff',
+      weight: 1.8,
+    });
+
+    const tipVal = metric === 'sinistres' ? g.nb_sinistres + ' sinistres'
+      : metric === 'cout'   ? Number(g.cout_moyen).toLocaleString('fr-FR') + ' DT'
+      : metric === 'fraude' ? parseFloat(g.taux_fraude).toFixed(2) + '%'
+      : val + '/100';
+
+    circle.bindTooltip(
+      `<strong>${g.gouvernorat}</strong><br>${tipVal}`,
+      { sticky: true, className: 'carte-leaflet-tip' }
+    );
+
+    circle.on('mouseover', function() { this.setStyle({ fillOpacity: 1, weight: 2.5 }); });
+    circle.on('mouseout',  function() { this.setStyle({ fillOpacity: 0.80, weight: 1.8 }); });
+    circle.on('click', () => showCarteDetail(g, g.gouvernorat));
+
+    circle.addTo(leafletMap);
+    window._circleLayer.push(circle);
+  });
+
+  // Légende couleurs
+  const pal = cartePalettes[metric];
+  for(let i=0;i<5;i++) {
+    const el = document.getElementById('leg-c'+i);
+    if(el) el.style.background = pal[i];
+  }
+
+  // Top 5
+  renderCarteTop5(metric);
+}
+
+function showCarteDetail(d, displayName) {
+  const risque = Math.min(100, Math.round(d.nb_sinistres / 30 + parseFloat(d.taux_fraude) * 8));
+  document.getElementById('carte-detail-name').textContent = displayName || d.gouvernorat;
+  document.getElementById('carte-detail-grid').innerHTML = [
+    ['Sinistres', Number(d.nb_sinistres).toLocaleString('fr-FR') + ' cas'],
+    ['Coût moyen', Number(d.cout_moyen).toLocaleString('fr-FR') + ' DT'],
+    ['Taux fraude', parseFloat(d.taux_fraude).toFixed(2) + '%'],
+    ['Score risque', risque + ' / 100'],
+  ].map(([l,v]) => `
+    <div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;">
+      <div style="font-size:11px;color:#888;margin-bottom:2px;">${l}</div>
+      <div style="font-size:14px;font-weight:500;">${v}</div>
+    </div>`).join('');
+}
+
+function renderCarteTop5(metric) {
+  const sorted = [...carteGovs].sort((a, b) => {
+    const getVal = d => metric === 'risque'
+      ? Math.min(100, Math.round(d.nb_sinistres / 30 + parseFloat(d.taux_fraude) * 8))
+      : metric === 'cout'   ? d.cout_moyen
+      : metric === 'fraude' ? parseFloat(d.taux_fraude)
+      : d.nb_sinistres;
+    return getVal(b) - getVal(a);
+  }).slice(0, 5);
+
+  const getVal = d => metric === 'risque'
+    ? Math.min(100, Math.round(d.nb_sinistres / 30 + parseFloat(d.taux_fraude) * 8))
+    : metric === 'cout'   ? d.cout_moyen
+    : metric === 'fraude' ? parseFloat(d.taux_fraude)
+    : d.nb_sinistres;
+
+  const allVals = sorted.map(getVal);
+  const mx = allVals[0] || 1;
+
+  document.getElementById('carte-top5').innerHTML = sorted.map(g => {
+    const val = getVal(g);
+    const color = carteGetColor(val, allVals, metric);
+    return `
+    <div style="margin-bottom:8px;">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#5f5e5a;margin-bottom:3px;">
+        <span>${g.gouvernorat}</span>
+        <span style="font-weight:500;color:#1a1a18;">${carteFmts[metric](val)}</span>
+      </div>
+      <div style="background:#e8e7e2;border-radius:99px;height:5px;">
+        <div style="width:${Math.round(val/mx*100)}%;height:5px;border-radius:99px;background:${color};transition:width .3s;"></div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function setCarteMetric(m, btn) {
+  carteMetric = m;
+  document.querySelectorAll('.carte-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if (leafletMap && carteGovs.length) {
+    renderCarteLeaflet(TUNISIA_GEOJSON, m);
+  }
+  renderCarteTop5(m);
+}
+</script>
+
+<!-- PANEL NOTIFICATIONS -->
+<div class="tp-panel" id="notifPanel">
+  <div class="tp-panel-header">
+    <span class="tp-panel-title">🔔 Notifications</span>
+    <button class="tp-panel-close" onclick="closePanel('notifPanel')">✕</button>
+  </div>
+  <div class="tp-panel-body" id="notifList">
+    <div class="notif-item">
+      <div class="notif-icon red"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+      <div class="notif-text"><div class="notif-title">Fraudes en attente de validation</div><div class="notif-sub">Chargement...</div></div>
+      <div class="notif-unread"></div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon yellow"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+      <div class="notif-text"><div class="notif-title">Sinistres en cours</div><div class="notif-sub">Chargement...</div></div>
+      <div class="notif-unread"></div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon blue"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+      <div class="notif-text"><div class="notif-title">Zones climatiques à risque élevé</div><div class="notif-sub">Chargement...</div></div>
+      <div class="notif-unread"></div>
+    </div>
+    <div class="notif-item">
+      <div class="notif-icon green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+      <div class="notif-text"><div class="notif-title">Taux de résolution</div><div class="notif-sub">Chargement...</div></div>
+    </div>
+  </div>
+  <div class="notif-footer" onclick="goTo('fraude', document.querySelector('.nav-item:nth-child(3)')); closePanel('notifPanel')">Voir tous les dossiers →</div>
+</div>
+
+<!-- PANEL RECHERCHE -->
+<div class="tp-panel" id="searchPanel" style="min-width:380px;">
+  <div class="tp-panel-header">
+    <span class="tp-panel-title">🔍 Recherche globale</span>
+    <button class="tp-panel-close" onclick="closePanel('searchPanel')">✕</button>
+  </div>
+  <div class="search-panel-input-wrap">
+    <svg viewBox="0 0 24 24" style="width:16px;height:16px;color:#9ca3af;flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input class="search-panel-input" id="searchPanelInput" type="text" placeholder="Rechercher un sinistre, assuré, gouvernorat…" oninput="doGlobalSearch(this.value)" autofocus>
+  </div>
+  <div class="search-results" id="searchResults">
+    <div class="search-empty">Tapez pour rechercher…</div>
+  </div>
+</div>
+
+<!-- PANEL PROFIL -->
+<div class="tp-panel" id="profilePanel">
+  <div class="profile-header">
+    <div class="profile-avatar-big" id="profileAvatarBig">—</div>
+    <div class="profile-name" id="profileName">—</div>
+    <div class="profile-email" id="profileEmail">—</div>
+    <span class="badge" id="profileBadge">—</span>
+  </div>
+  <div class="profile-body">
+    <div class="profile-row"><span class="profile-label">Rôle</span><span class="profile-val" id="profileRole">—</span></div>
+    <div class="profile-row"><span class="profile-label">Statut</span><span class="profile-val" style="color:#10b981;">● Connecté</span></div>
+    <div class="profile-row"><span class="profile-label">Session</span><span class="profile-val" id="profileSession">—</span></div>
+  </div>
+  <button class="profile-logout" onclick="closePanel('profilePanel'); logout()">
+    <svg viewBox="0 0 24 24" style="width:14px;height:14px;display:inline;margin-right:6px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+    Déconnexion
+  </button>
+</div>
+
+<!-- MODAL SINISTRE -->
+<div class="modal-overlay" id="sinistre-modal" onclick="closeSinistreModal(event)">
+  <div class="modal-box">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-title">Détail sinistre</div>
+      <button class="modal-close" onclick="document.getElementById('sinistre-modal').classList.remove('open')">✕</button>
+    </div>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+
+</body>
+</html>
