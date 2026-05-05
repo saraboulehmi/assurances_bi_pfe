@@ -1,12 +1,13 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SmartAssur— Plateforme Décisionnelle</title>
-  <link rel="stylesheet" href="/static/app.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
-  <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SmartAssur— Plateforme Décisionnelle</title>
+<link href="/static/app.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" rel="stylesheet">
+<style>
     .carte-btn {
       font-size:12px; padding:5px 14px; border-radius:99px;
       border:1px solid #d1d5db; cursor:pointer;
@@ -89,730 +90,416 @@
     .profile-logout { margin:8px 18px 16px; width:calc(100% - 36px); padding:9px; border-radius:8px; border:1px solid #ef4444; background:transparent; color:#ef4444; font-size:13px; font-weight:500; cursor:pointer; transition:all .15s; }
     .profile-logout:hover { background:#ef4444; color:#fff; }
   </style>
-</head>
+</link></head>
 <body>
-
 <!-- ================================================================
      PAGE DE CONNEXION
      ================================================================ -->
 <div class="login-page" id="loginPage">
- <div class="login-card">
-
-  <!-- PANNEAU GAUCHE -->
-  <div class="login-left">
-    <div class="login-left-logo">
-      <img src="SmartAssur.png" alt="SmartAssur logo">
-    </div>
-    <div class="login-left-slogan">Optimiser les décisions,<br>maîtriser les risques !</div>
-    
-  </div>
-
-  <!-- PANNEAU DROIT -->
-  <div class="login-right">
-    <div class="login-body">
-
-      <h2>Se connecter à <span style="color:black;">SmartAssur</span></h2>
-
-      <div class="login-alert" id="loginAlert">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        <span id="loginAlertMsg">Adresse e-mail ou mot de passe incorrect.</span>
-      </div>
-
-      <div class="form-group">
-        <div class="input-wrap">
-          <input class="form-input" type="email" id="loginEmail" placeholder="Adresse e-mail" autocomplete="email">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <div class="input-wrap">
-          <input class="form-input" type="password" id="loginPassword" placeholder="Mot de passe" autocomplete="current-password">
-        </div>
-      </div>
+<div class="login-card">
+<!-- PANNEAU GAUCHE -->
+<div class="login-left">
+<div class="login-left-logo">
+<img alt="SmartAssur logo" src="SmartAssur.png"/>
+</div>
+<div class="login-left-slogan">Optimiser les décisions,<br/>maîtriser les risques !</div>
+</div>
+<!-- PANNEAU DROIT -->
+<div class="login-right">
+<div class="login-body">
+<h2>Se connecter à <span style="color:black;">SmartAssur</span></h2>
+<div class="login-alert" id="loginAlert">
+<svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+<span id="loginAlertMsg">Adresse e-mail ou mot de passe incorrect.</span>
+</div>
+<div class="form-group">
+<div class="input-wrap">
+<input autocomplete="email" class="form-input" id="loginEmail" placeholder="Adresse e-mail" type="email"/>
+</div>
+</div>
+<div class="form-group">
+<div class="input-wrap">
+<input autocomplete="current-password" class="form-input" id="loginPassword" placeholder="Mot de passe" type="password"/>
+</div>
+</div>
 <!--compte de demo-->
-      <div class="demo-info">
-        <div class="demo-info-title">Comptes de démonstration</div>
-        <div class="demo-row">
-          <span class="demo-row-label"><span class="badge badge-blue demo-row-badge">Responsable agence</span></span>
-          <span class="demo-row-creds" onclick="fillCredentials('responsableagence@assurance.com','demo123')" title="Cliquer pour remplir">responsableagence@assurance.com / demo123</span>
-        </div>
-        <div class="demo-row">
-          <span class="demo-row-label"><span class="badge badge-purple demo-row-badge">Responsable  siège</span></span>
-          <span class="demo-row-creds" onclick="fillCredentials('responsable siège@assurance.com','demo123')" title="Cliquer pour remplir">responsablesiège@assurance.com / demo123</span>
-        </div>
-        <div class="demo-row">
-          <span class="demo-row-label"><span class="badge badge-red demo-row-badge">Admin</span></span>
-          <span class="demo-row-creds" onclick="fillCredentials('admin@assurance.com','demo123')" title="Cliquer pour remplir">admin@assurance.com / demo123</span>
-        </div>
-      </div>
+<div class="demo-info">
+<div class="demo-info-title">Comptes de démonstration</div>
+<div class="demo-row">
+<span class="demo-row-label"><span class="badge badge-blue demo-row-badge">Responsable agence</span></span>
+<span class="demo-row-creds" onclick="fillCredentials('responsableagence@assurance.com','demo123')" title="Cliquer pour remplir">responsableagence@assurance.com / demo123</span>
+</div>
+<div class="demo-row">
+<span class="demo-row-label"><span class="badge badge-purple demo-row-badge">Responsable  siège</span></span>
+<span class="demo-row-creds" onclick="fillCredentials('responsable siège@assurance.com','demo123')" title="Cliquer pour remplir">responsablesiège@assurance.com / demo123</span>
+</div>
+<div class="demo-row">
+<span class="demo-row-label"><span class="badge badge-red demo-row-badge">Admin</span></span>
+<span class="demo-row-creds" onclick="fillCredentials('admin@assurance.com','demo123')" title="Cliquer pour remplir">admin@assurance.com / demo123</span>
+</div>
+</div>
 <!--boutton se connecter-->
-      <button class="btn-login" onclick="handleLogin()" id="loginBtn">
-        <span id="loginBtnText">Se connecter</span>
-        <div class="spinner" id="loginSpinner"></div>
-        <svg id="loginBtnIcon" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </button>
-
-    </div>
-  </div>
-
+<button class="btn-login" id="loginBtn" onclick="handleLogin()">
+<span id="loginBtnText">Se connecter</span>
+<div class="spinner" id="loginSpinner"></div>
+<svg id="loginBtnIcon" viewbox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+</button>
 </div>
 </div>
-
-
+</div>
+</div>
 <!-- ================================================================
      APPLICATION PRINCIPALE
      ================================================================ -->
 <div class="app" id="app">
-
-  <!-- ===== SIDEBAR ===== -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
+<!-- ===== SIDEBAR ===== -->
+<aside class="sidebar" id="sidebar">
+<div class="sidebar-header">
 <div class="brand">
 </div>
-
-      <div class="user-card">
-        <div class="user-name" id="userName">—</div>
-        <div>
-          <span class="user-role-badge badge" id="userRoleBadge">—</span>
-        </div>
-        <div class="user-email-small" id="userEmail">—</div>
-      </div>
-    </div>
-
-    <nav class="sidebar-nav">
-      <div class="nav-label">Navigation</div>
-      <div class="nav-item active" onclick="goTo('dashboard',this)">
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+<div class="user-card">
+<div class="user-name" id="userName">—</div>
+<div>
+<span class="user-role-badge badge" id="userRoleBadge">—</span>
+</div>
+<div class="user-email-small" id="userEmail">—</div>
+</div>
+</div>
+<nav class="sidebar-nav">
+<div class="nav-label">Navigation</div>
+<div class="nav-item active" onclick="goTo('dashboard',this)">
+<svg viewbox="0 0 24 24"><rect height="7" rx="1" width="7" x="3" y="3"></rect><rect height="7" rx="1" width="7" x="14" y="3"></rect><rect height="7" rx="1" width="7" x="3" y="14"></rect><rect height="7" rx="1" width="7" x="14" y="14"></rect></svg>
         Dashboard Global
       </div>
-      <div class="nav-item" onclick="goTo('sinistres',this)">
-        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+<div class="nav-item" onclick="goTo('sinistres',this)">
+<svg viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" x2="8" y1="13" y2="13"></line><line x1="16" x2="8" y1="17" y2="17"></line></svg>
         Analyse Sinistres
         <span class="nav-badge" id="sinistreBadge">0</span>
-      </div>
-      <div class="nav-item" onclick="goTo('fraude',this)">
-        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+</div>
+<div class="nav-item" onclick="goTo('fraude',this)">
+<svg viewbox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg>
         Dashboard Fraude
       </div>
-      <div class="nav-item" onclick="goTo('climat',this)">
-        <svg viewBox="0 0 24 24"><line x1="8" y1="19" x2="8" y2="21"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="16" y1="19" x2="16" y2="21"/><line x1="16" y1="13" x2="16" y2="15"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="12" y1="15" x2="12" y2="17"/><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/></svg>
+<div class="nav-item" onclick="goTo('climat',this)">
+<svg viewbox="0 0 24 24"><line x1="8" x2="8" y1="19" y2="21"></line><line x1="8" x2="8" y1="13" y2="15"></line><line x1="16" x2="16" y1="19" y2="21"></line><line x1="16" x2="16" y1="13" y2="15"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="12" x2="12" y1="15" y2="17"></line><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></svg>
         Risque Climatique
       </div>
-      <div class="nav-item admin-only" id="adminNav" style="display:none;" onclick="goTo('admin',this)">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+<div class="nav-item admin-only" id="adminNav" onclick="goTo('admin',this)" style="display:none;">
+<svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         Administration
       </div>
-    </nav>
-
-    <div class="sidebar-footer">
-      <button class="btn-logout" onclick="logout()">
-        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        <span>Déconnexion</span>
-      </button>
-    </div>
-  </aside>
-
-
-  <!-- ===== CONTENU PRINCIPAL ===== -->
-  <div class="main-content" id="mainContent">
-
-    <!-- TOPBAR -->
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="btn-menu" onclick="toggleSidebar()" title="Menu">
-          <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        </button>
-        <span class="page-title" id="pageTitle">Dashboard Global</span>
-      </div>
-      <div class="topbar-right">
-        <span class="topbar-date" id="topbarDate"></span>
-        <button class="topbar-btn" title="Notifications" onclick="togglePanel('notifPanel',event)">
-          <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-          <span class="topbar-dot" id="notifDot"></span>
-        </button>
-        <button class="topbar-btn" title="Recherche" onclick="togglePanel('searchPanel',event)">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        </button>
-        <div class="topbar-avatar" id="topbarAvatar" title="Profil" onclick="togglePanel('profilePanel',event)" style="cursor:pointer;">—</div>
-      </div>
-    </header>
-
-    <!-- PAGES -->
-    <main class="page-content">
-
-      <!-- ===== DASHBOARD GLOBAL ===== -->
-      <div class="page active" id="page-dashboard">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <div class="kpi-label">Sinistres en cours</div>
-              <div class="kpi-icon blue">
-                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              </div>
-            </div>
-            <div class="kpi-value" id="kpiSinistres">—</div>
-            <div class="kpi-change up">
-              <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-              <span class="kpi-vs">vs mois dernier</span>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <div class="kpi-label">Fraudes suspectes</div>
-              <div class="kpi-icon red">
-                <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-              </div>
-            </div>
-            <div class="kpi-value" id="kpiFraudes">—</div>
-            <div class="kpi-change down">
-              <svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
-              <span class="kpi-vs">vs mois dernier</span>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <div class="kpi-label">Montant total exposé</div>
-              <div class="kpi-icon green">
-                <svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor" stroke="none">DT</text></svg>
-              </div>
-            </div>
-            <div class="kpi-value" id="kpiMontant">—</div>
-            <div class="kpi-change up">
-              <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-              <span class="kpi-vs">vs mois dernier</span>
-            </div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top">
-              <div class="kpi-label">Taux de résolution</div>
-              <div class="kpi-icon purple">
-                <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              </div>
-            </div>
-            <div class="kpi-value" id="kpiTaux">—</div>
-            <div class="kpi-change up">
-              <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-              <span class="kpi-vs">vs mois dernier</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="charts-grid">
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;">
-              <div class="card-title">Évolution des sinistres et fraudes</div>
-              <div class="card-desc">6 derniers mois</div>
-            </div>
-            <div class="card-body" style="padding-top:0;">
-              <canvas id="chartEvolution" height="180"></canvas>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;">
-              <div class="card-title">Montants exposés</div>
-              <div class="card-desc">Évolution sur 6 mois</div>
-            </div>
-            <div class="card-body" style="padding-top:0;">
-              <canvas id="chartMontants" height="180"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <div class="charts-grid">
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;">
-              <div class="card-title">Répartition par type de sinistre</div>
-              <div class="card-desc">Distribution actuelle</div>
-            </div>
-            <div class="card-body" style="padding-top:0;display:flex;align-items:center;justify-content:center;">
-              <canvas id="chartRepartition" height="220" style="max-height:220px;"></canvas>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;">
-              <div class="card-title">Statistiques détaillées</div>
-              <div class="card-desc">Par catégorie de sinistre</div>
-            </div>
-            <div class="card-body" style="padding-top:0;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <div style="width:10px;height:10px;border-radius:50%;background:var(--accent-blue)"></div>
-                  <span style="font-size:13px;font-weight:500;"></span>
-                </div>
-                <span style="font-size:12px;color:var(--text-secondary);font-family:'DM Mono',monospace;"></span>
-              </div>
-              <div class="progress-bar"><div class="progress-fill blue" style="width:65%"></div></div>
-
-              <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <div style="width:10px;height:10px;border-radius:50%;background:var(--accent-red)"></div>
-                  <span style="font-size:13px;font-weight:500;"></span>
-                </div>
-                <span style="font-size:12px;color:var(--text-secondary);font-family:'DM Mono',monospace;"></span>
-              </div>
-              <div class="progress-bar"><div class="progress-fill red" style="width:54%"></div></div>
-
-              <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <div style="width:10px;height:10px;border-radius:50%;background:var(--accent-yellow)"></div>
-                  <span style="font-size:13px;font-weight:500;"></span>
-                </div>
-                <span style="font-size:12px;color:var(--text-secondary);font-family:'DM Mono',monospace;"></span>
-              </div>
-              <div class="progress-bar"><div class="progress-fill yellow" style="width:38%"></div></div>
-
-              <div style="display:flex;justify-content:space-between;align-items:center;margin:12px 0 10px;">
-                <div style="display:flex;align-items:center;gap:8px;">
-                  <div style="width:10px;height:10px;border-radius:50%;background:var(--accent-green)"></div>
-                  <span style="font-size:13px;font-weight:500;"></span>
-                </div>
-                <span style="font-size:12px;color:var(--text-secondary);font-family:'DM Mono',monospace;"></span>
-              </div>
-              <div class="progress-bar"><div class="progress-fill green" style="width:24%"></div></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- CARTE DES RISQUES LEAFLET -->
-        <div class="card" style="margin-top:20px;">
-          <div class="card-header" style="padding-bottom:12px;">
-            <div class="card-title">Carte des risques géographiques</div>
-            <div class="card-desc">Tunisie — données réelles MySQL · cliquez un gouvernorat</div>
-          </div>
-          <div class="card-body" style="padding-top:0;">
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
-              <button class="carte-btn active" onclick="setCarteMetric('sinistres',this)">Nb sinistres</button>
-              <button class="carte-btn" onclick="setCarteMetric('cout',this)">Coût moyen</button>
-              <button class="carte-btn" onclick="setCarteMetric('fraude',this)">Taux fraude</button>
-              <button class="carte-btn" onclick="setCarteMetric('risque',this)">Score risque</button>
-            </div>
-            <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start;">
-              <div>
-                <div id="leaflet-map" style="height:420px;border-radius:10px;overflow:hidden;border:1px solid #e5e5e0;"></div>
-                <div style="display:flex;align-items:center;gap:5px;margin-top:8px;font-size:11px;color:var(--text-secondary);">
-                  <span id="leg-c0" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
-                  <span id="leg-c1" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
-                  <span id="leg-c2" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
-                  <span id="leg-c3" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
-                  <span id="leg-c4" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
-                  <span style="margin-left:4px;">Faible → Élevé</span>
-                </div>
-              </div>
-              <div>
-                <div style="font-size:13px;font-weight:500;margin-bottom:10px;" id="carte-detail-name">Cliquez un gouvernorat</div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;" id="carte-detail-grid">
-                  <div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Sinistres</div><div style="font-size:15px;font-weight:500;">—</div></div>
-                  <div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Coût moyen</div><div style="font-size:15px;font-weight:500;">—</div></div>
-                  <div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Taux fraude</div><div style="font-size:15px;font-weight:500;">—</div></div>
-                  <div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Score risque</div><div style="font-size:15px;font-weight:500;">—</div></div>
-                </div>
-                <div style="font-size:13px;font-weight:500;margin-bottom:8px;">Top 5 — risque élevé</div>
-                <div id="carte-top5"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+</nav>
+<div class="sidebar-footer">
+<button class="btn-logout" onclick="logout()">
+<svg viewbox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
+<span>Déconnexion</span>
+</button>
+</div>
+</aside>
+<!-- ===== CONTENU PRINCIPAL ===== -->
+<div class="main-content" id="mainContent">
+<!-- TOPBAR -->
+<header class="topbar">
+<div class="topbar-left">
+<button class="btn-menu" onclick="toggleSidebar()" title="Menu">
+<svg viewbox="0 0 24 24"><line x1="3" x2="21" y1="12" y2="12"></line><line x1="3" x2="21" y1="6" y2="6"></line><line x1="3" x2="21" y1="18" y2="18"></line></svg>
+</button>
+<span class="page-title" id="pageTitle">Dashboard Global</span>
+</div>
+<div class="topbar-right">
+<span class="topbar-date" id="topbarDate"></span>
+<button class="topbar-btn" onclick="togglePanel('notifPanel',event)" title="Notifications">
+<svg viewbox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+<span class="topbar-dot" id="notifDot"></span>
+</button>
+<button class="topbar-btn" onclick="togglePanel('searchPanel',event)" title="Recherche">
+<svg viewbox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+</button>
+<div class="topbar-avatar" id="topbarAvatar" onclick="togglePanel('profilePanel',event)" style="cursor:pointer;" title="Profil">—</div>
+</div>
+</header>
+<!-- PAGES -->
+<main class="page-content">
+<!-- ===== DASHBOARD GLOBAL ===== -->
+<div class="page active" id="page-dashboard">
+<iframe allowfullscreen="true" frameborder="0" src="https://app.powerbi.com/reportEmbed?reportId=38b4d503-c0b1-43d7-b6b3-383ec7a4ecb1&amp;autoAuth=true&amp;ctid=dbd6664d-4eb9-46eb-99d8-5c43ba153c61&amp;pageName=e3db6922704a263bbda5" style="height:calc(100vh - 60px);border:none;display:block;" title="Dashboard Global" width="100%"></iframe>
 
 
-      <!-- ===== ANALYSE SINISTRES ===== -->
-      <div class="page" id="page-sinistres">
-        <div class="card" style="margin-bottom:16px;">
-          <div class="card-header">
-            <div class="card-title" style="display:flex;align-items:center;gap:8px;">
-              <svg style="width:17px;height:17px;" viewBox="0 0 24 24"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
-              Filtres et recherche
-            </div>
-          </div>
-          <div class="filters-bar">
-            <div class="search-wrap">
-              <input class="form-control search-input" type="text" placeholder="Rechercher un sinistre…" oninput="filterSinistres()">
-            </div>
-            <select class="form-control" onchange="filterSinistres()" id="filterType">
-              <option value="">Tous les types</option>
-              <option>Dégât des eaux</option>
-              <option>Vol</option>
-              <option>Accident automobile</option>
-              <option>Incendie</option>
-              <option>Catastrophe naturelle</option>
-              <option>Bris de glace</option>
-            </select>
-            <select class="form-control" onchange="filterSinistres()" id="filterStatut">
-              <option value="">Tous les statuts</option>
-              <option></option>
-              <option></option>
-              <option></option>
-              <option></option>
-            </select>
-            <select class="form-control" onchange="filterSinistres()" id="filterPrio">
-              <option value="">Toutes priorités</option>
-              <option>Haute</option>
-              <option>Moyenne</option>
-              <option>Faible</option>
-            </select>
-          </div>
-        </div>
 
-        <div class="mini-stats">
-          <div class="mini-stat"><div class="mini-stat-value blue" id="statTotal">0</div><div class="mini-stat-label">Dossiers filtrés</div></div>
-          <div class="mini-stat"><div class="mini-stat-value red" id="statSuspects">0</div><div class="mini-stat-label">Dossiers suspects</div></div>
-          <div class="mini-stat"><div class="mini-stat-value orange" id="statHaute">0</div><div class="mini-stat-label">Priorité haute</div></div>
-          <div class="mini-stat"><div class="mini-stat-value green" id="statMontant">0</div><div class="mini-stat-label">Montant total</div></div>
-        </div>
+<!-- CARTE DES RISQUES LEAFLET -->
+<div class="card" style="margin-top:20px;">
+<div class="card-header" style="padding-bottom:12px;">
+<div class="card-title">Carte des risques géographiques</div>
+<div class="card-desc">Tunisie — données réelles MySQL · cliquez un gouvernorat</div>
+</div>
+<div class="card-body" style="padding-top:0;">
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+<button class="carte-btn active" onclick="setCarteMetric('sinistres',this)">Nb sinistres</button>
+<button class="carte-btn" onclick="setCarteMetric('cout',this)">Coût moyen</button>
+<button class="carte-btn" onclick="setCarteMetric('fraude',this)">Taux fraude</button>
+<button class="carte-btn" onclick="setCarteMetric('risque',this)">Score risque</button>
+</div>
+<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start;">
+<div>
+<div id="leaflet-map" style="height:420px;border-radius:10px;overflow:hidden;border:1px solid #e5e5e0;"></div>
+<div style="display:flex;align-items:center;gap:5px;margin-top:8px;font-size:11px;color:var(--text-secondary);">
+<span id="leg-c0" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
+<span id="leg-c1" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
+<span id="leg-c2" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
+<span id="leg-c3" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
+<span id="leg-c4" style="display:inline-block;width:14px;height:10px;border-radius:2px;"></span>
+<span style="margin-left:4px;">Faible → Élevé</span>
+</div>
+</div>
+<div>
+<div id="carte-detail-name" style="font-size:13px;font-weight:500;margin-bottom:10px;">Cliquez un gouvernorat</div>
+<div id="carte-detail-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px;">
+<div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Sinistres</div><div style="font-size:15px;font-weight:500;">—</div></div>
+<div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Coût moyen</div><div style="font-size:15px;font-weight:500;">—</div></div>
+<div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Taux fraude</div><div style="font-size:15px;font-weight:500;">—</div></div>
+<div style="background:#f5f4ef;border-radius:8px;padding:8px 10px;"><div style="font-size:11px;color:#888;margin-bottom:2px;">Score risque</div><div style="font-size:15px;font-weight:500;">—</div></div>
+</div>
+<div style="font-size:13px;font-weight:500;margin-bottom:8px;">Top 5 — risque élevé</div>
+<div id="carte-top5"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ===== ANALYSE SINISTRES ===== -->
+<div class="page" id="page-sinistres">
+<iframe allowfullscreen="true" frameborder="0" src="https://app.powerbi.com/reportEmbed?reportId=38b4d503-c0b1-43d7-b6b3-383ec7a4ecb1&amp;autoAuth=true&amp;ctid=dbd6664d-4eb9-46eb-99d8-5c43ba153c61&amp;pageName=2861f4edb287892d6501" style="height:calc(100vh - 60px);border:none;display:block;" title="Analyse Sinistres" width="100%"></iframe>
 
-        <div class="card">
-          <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
-            <div class="card-title">Liste des sinistres</div>
-            <button class="btn btn-accent">
-              <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+
+<div class="card">
+<div class="card-header" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
+<div class="card-title">Liste des sinistres</div>
+<button class="btn btn-accent">
+<svg viewbox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
               Exporter
             </button>
-          </div>
-          <div class="card-body" style="padding-top:0;">
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>N° Sinistre</th>
-                    <th>Date</th>
-                    <th>Assuré</th>
-                    <th>Type</th>
-                    <th>Montant</th>
-                    <th>Score Fraude</th>
-                    <th>Statut</th>
-                    <th>Priorité</th>
-                    <th>Zone</th>
-                    <th>Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="sinistresTableBody">
-                  <tr class="empty-row"><td colspan="10">Aucun sinistre à afficher</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </div>
+</div>
+<div class="card-body" style="padding-top:0;">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>N° Sinistre</th>
+<th>Date</th>
+<th>Assuré</th>
+<th>Type</th>
+<th>Montant</th>
+<th>Score Fraude</th>
+<th>Statut</th>
+<th>Priorité</th>
+<th>Zone</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="sinistresTableBody">
+<tr class="empty-row"><td colspan="10">Aucun sinistre à afficher</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- ===== DASHBOARD FRAUDE ===== -->
+<div class="page" id="page-fraude">
+<iframe allowfullscreen="true" frameborder="0" src="https://app.powerbi.com/reportEmbed?reportId=38b4d503-c0b1-43d7-b6b3-383ec7a4ecb1&amp;autoAuth=true&amp;ctid=dbd6664d-4eb9-46eb-99d8-5c43ba153c61&amp;pageName=edf0de40eac788300450" style="height:calc(100vh - 60px);border:none;display:block;" title="Dashboard Fraudes" width="100%"></iframe>
 
 
-      <!-- ===== DASHBOARD FRAUDE ===== -->
-      <div class="page" id="page-fraude">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-top"><div class="kpi-label">Fraudes détectées</div><div class="kpi-icon red"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div></div>
-            <div class="kpi-value" id="fraudeKpiTotal">—</div>
-            <div class="kpi-change down"><svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg> <span class="kpi-vs">vs mois dernier</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><div class="kpi-label">Montant économisé</div><div class="kpi-icon green"><svg viewBox="0 0 24 24"><text x="12" y="16" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor" stroke="none">DT</text></svg></div></div>
-            <div class="kpi-value" id="fraudeKpiMontant">—</div>
-            <div class="kpi-change up"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> <span class="kpi-vs">vs mois dernier</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><div class="kpi-label">Taux de détection</div><div class="kpi-icon blue"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div></div>
-            <div class="kpi-value" id="fraudeKpiTaux">—</div>
-            <div class="kpi-change up"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="kpi-vs">vs mois dernier</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><div class="kpi-label">Réseaux identifiés</div><div class="kpi-icon purple"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div></div>
-            <div class="kpi-value" id="fraudeKpiReseaux">—</div>
-            <div class="kpi-change up"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="kpi-vs">vs mois dernier</span></div>
-          </div>
-        </div>
 
-        <div class="charts-grid">
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Tendance des fraudes</div><div class="card-desc">Détectées vs confirmées</div></div>
-            <div class="card-body" style="padding-top:0;"><canvas id="chartFraudeTendance" height="200"></canvas>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Patterns de fraude</div><div class="card-desc">Répartition par type</div></div>
-            <div class="card-body" style="padding-top:0;">
-              <div class="chart-fixed" style="height:120px;margin-bottom:16px;"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 0 20"/></svg><canvas id="chartFraudeTypes" height="200"></canvas></div>
-              <div class="pattern-item"><div class="pattern-dot" style="background:var(--accent-red)"></div><span class="pattern-label"></span><span class="pattern-val"></span></div>
-              <div class="pattern-item"><div class="pattern-dot" style="background:var(--accent-yellow)"></div><span class="pattern-label"></span><span class="pattern-val"></span></div>
-              <div class="pattern-item"><div class="pattern-dot" style="background:var(--accent-purple)"></div><span class="pattern-label"></span><span class="pattern-val"></span></div>
-              <div class="pattern-item"><div class="pattern-dot" style="background:var(--accent-blue)"></div><span class="pattern-label"></span><span class="pattern-val"></span></div>
-            </div>
-          </div>
-        </div>
+</div>
+<!-- ===== RISQUE CLIMATIQUE ===== -->
+<div class="page" id="page-climat">
+<iframe allowfullscreen="true" frameborder="0" src="https://app.powerbi.com/reportEmbed?reportId=38b4d503-c0b1-43d7-b6b3-383ec7a4ecb1&amp;autoAuth=true&amp;ctid=dbd6664d-4eb9-46eb-99d8-5c43ba153c61&amp;pageName=16c43d2a387a33eac97b" style="height:calc(100vh - 60px);border:none;display:block;" title="Risque Climatique" width="100%"></iframe>
 
-        <div class="charts-grid">
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Fraudes par zone géographique</div><div class="card-desc">Nombre de cas &amp; montants</div></div>
-            <div class="card-body" style="padding-top:0;"><canvas id="chartFraudeZones" height="200"></canvas>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Dossiers sous surveillance</div><div class="card-desc">Activité suspecte détectée</div></div>
-            <div class="card-body" style="padding-top:0;">
-              <div class="table-wrap">
-                <table>
-                  <thead><tr><th>Dossier</th><th>Tentatives</th><th>Montant</th><th>Statut</th></tr></thead>
-                  <tbody>
-                    <tr><td style="font-weight:600;"></td><td></td><td style="font-family:'DM Mono',monospace;"></td><td><span class="badge badge-red"></span></td></tr>
-                    <tr><td style="font-weight:600;"></td><td></td><td style="font-family:'DM Mono',monospace;"></td><td><span class="badge badge-yellow"></span></td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- ===== RISQUE CLIMATIQUE ===== -->
-      <div class="page" id="page-climat">
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-top"><div class="kpi-label">Exposition totale</div><div class="kpi-icon blue"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div></div>
-            <div class="kpi-value" id="climatKpiExposition">—</div>
-            <div class="kpi-change" style="color:var(--text-secondary);font-size:12px;">Valeur assurée en zone à risque</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><div class="kpi-label">Sinistres climatiques</div><div class="kpi-icon blue"><svg viewBox="0 0 24 24"><line x1="8" y1="19" x2="8" y2="21"/><line x1="8" y1="13" x2="8" y2="15"/><line x1="16" y1="19" x2="16" y2="21"/><line x1="16" y1="13" x2="16" y2="15"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="12" y1="15" x2="12" y2="17"/><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"/></svg></div></div>
-            <div class="kpi-value" id="climatKpiSinistres">—</div>
-            <div class="kpi-change up"><svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg><span class="kpi-vs">vs mois dernier</span></div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><div class="kpi-label">Zones à risque élevé</div><div class="kpi-icon red"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div></div>
-            <div class="kpi-value" id="climatKpiZones">—</div>
-            <div class="kpi-change" style="color:var(--text-secondary);font-size:12px;">Régions nécessitant une vigilance</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-top"><div class="kpi-label">Indice de risque moyen</div><div class="kpi-icon orange"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg></div></div>
-            <div class="kpi-value" id="climatKpiIndice">—</div>
-            <div class="kpi-change down"><svg viewBox="0 0 24 24"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg><span class="kpi-vs">vs année dernière</span></div>
-          </div>
-        </div>
 
-        <div class="tab-pills">
-          <span class="tab-pill active" onclick="switchTab('climat','overview',this)">Vue d'ensemble</span>
-          <span class="tab-pill" onclick="switchTab('climat','zones',this)">Zones à risque</span>
-          <span class="tab-pill" onclick="switchTab('climat','projection',this)">Projections</span>
-        </div>
 
-        <div class="tab-content-section active" id="climat-overview">
-          <div class="charts-grid">
-            <div class="card">
-              <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Catastrophes naturelles</div><div class="card-desc">Évolution sur 6 mois</div></div>
-              <div class="card-body" style="padding-top:0;"><canvas id="chartCatnat" height="200"></canvas>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Projections d'impact</div><div class="card-desc">2026–2030</div></div>
-              <div class="card-body" style="padding-top:0;"><canvas id="chartProjections" height="200"></canvas>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <div class="tab-content-section" id="climat-zones">
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Zones géographiques à risque</div><div class="card-desc">Classement par niveau de risque</div></div>
-            <div class="card-body" style="padding-top:0;">
-              <div class="zone-item"><div class="zone-color" style="background:var(--accent-red)"></div><div class="zone-info"><div class="zone-name"></div><div class="zone-sub"></div></div><div class="zone-right"><div class="zone-value"></div><div class="zone-label">Exposition</div></div><span class="badge badge-red" style="margin-left:16px;"></span></div>
-              <div class="zone-item"><div class="zone-color" style="background:var(--accent-yellow)"></div><div class="zone-info"><div class="zone-name"></div><div class="zone-sub"></div></div><div class="zone-right"><div class="zone-value"></div><div class="zone-label">Exposition</div></div><span class="badge badge-yellow" style="margin-left:16px;"></span></div>
-              <div class="zone-item"><div class="zone-color" style="background:#eab308"></div><div class="zone-info"><div class="zone-name"></div><div class="zone-sub"></div></div><div class="zone-right"><div class="zone-value"></div><div class="zone-label">Exposition</div></div><span class="badge badge-yellow" style="margin-left:16px;"></span></div>
-            </div>
-          </div>
-        </div>
 
-        <div class="tab-content-section" id="climat-projection">
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Projections d'impact 2026–2030</div><div class="card-desc">Modèles prédictifs par type de risque</div></div>
-            <div class="card-body" style="padding-top:0;"><canvas id="chartProjectionsFull" height="280"></canvas>
-            </div>
-          </div>
-        </div>
-      </div>
-      <!-- ===== ADMINISTRATION ===== -->
-      <div class="page" id="page-admin">
-        <div class="tab-pills">
-          <span class="tab-pill active" onclick="switchTab('admin','users',this)">Gestion des utilisateurs</span>
-          <span class="tab-pill" onclick="switchTab('admin','ai',this)">Configuration IA</span>
-          <span class="tab-pill" onclick="switchTab('admin','system',this)">Paramètres système</span>
-        </div>
-
-        <!-- Onglet utilisateurs -->
-        <div class="tab-content-section active" id="admin-users">
-          <div class="card">
-            <div class="card-header" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
-              <div><div class="card-title">Utilisateurs</div><div class="card-desc">Gestion des accès et des rôles</div></div>
-              <button class="btn btn-accent" onclick="toggleAddUser()">
-                <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+</div>
+<!-- ===== ADMINISTRATION ===== -->
+<div class="page" id="page-admin">
+<div class="tab-pills">
+<span class="tab-pill active" onclick="switchTab('admin','users',this)">Gestion des utilisateurs</span>
+<span class="tab-pill" onclick="switchTab('admin','ai',this)">Configuration IA</span>
+<span class="tab-pill" onclick="switchTab('admin','system',this)">Paramètres système</span>
+</div>
+<!-- Onglet utilisateurs -->
+<div class="tab-content-section active" id="admin-users">
+<div class="card">
+<div class="card-header" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
+<div><div class="card-title">Utilisateurs</div><div class="card-desc">Gestion des accès et des rôles</div></div>
+<button class="btn btn-accent" onclick="toggleAddUser()">
+<svg viewbox="0 0 24 24"><line x1="12" x2="12" y1="5" y2="19"></line><line x1="5" x2="19" y1="12" y2="12"></line></svg>
                 Ajouter un utilisateur
               </button>
-            </div>
-            <div class="add-user-form" id="addUserForm" style="display:none;">
-              <div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text-primary);">Nouvel utilisateur</div>
-              <div class="form-row">
-                <div class="form-group" style="margin-bottom:0;">
-                  <label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Nom complet</label>
-                  <input class="form-control" type="text" placeholder="Prénom Nom">
-                </div>
-                <div class="form-group" style="margin-bottom:0;">
-                  <label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Email</label>
-                  <input class="form-control" type="email" placeholder="email@assurance.fr">
-                </div>
-                <div class="form-group" style="margin-bottom:0;">
-                  <label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Rôle</label>
-                  <select class="form-control">
-                    <option>Sélectionner…</option>
-                    <option>Analyste</option>
-                    <option>Responsable</option>
-                    <option>Administrateur</option>
-                  </select>
-                </div>
-                <div style="display:flex;gap:8px;align-items:flex-end;">
-                  <button class="btn btn-accent" style="flex:1;">Créer</button>
-                  <button class="btn btn-outline" onclick="toggleAddUser()">Annuler</button>
-                </div>
-              </div>
-            </div>
-            <div class="card-body" style="padding-top:0;">
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Nom</th>
-                      <th>Email</th>
-                      <th>Rôle</th>
-                      <th>Statut</th>
-                      <th>Dernière connexion</th>
-                      <th>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody id="usersTableBody">
-                    <tr>
-                      <td style="font-weight:600;"></td>
-                      <td style="color:var(--text-secondary);font-family:'DM Mono',monospace;font-size:12px;"></td>
-                      <td><span class="badge badge-blue"></span></td>
-                      <td><span class="badge badge-green"></span></td>
-                      <td style="color:var(--text-secondary);"></td>
-                      <td><div class="action-btns">
-                        <button class="btn btn-ghost btn-icon" title="Modifier"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-                        <button class="btn btn-ghost btn-icon" style="color:var(--accent-red);" title="Supprimer"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
-                      </div></td>
-                    </tr>
-                    <tr>
-                      <td style="font-weight:600;"></td>
-                      <td style="color:var(--text-secondary);font-family:'DM Mono',monospace;font-size:12px;"></td>
-                      <td><span class="badge badge-purple"></span></td>
-                      <td><span class="badge badge-green"></span></td>
-                      <td style="color:var(--text-secondary);"></td>
-                      <td><div class="action-btns">
-                        <button class="btn btn-ghost btn-icon" title="Modifier"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-                        <button class="btn btn-ghost btn-icon" style="color:var(--accent-red);" title="Supprimer"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
-                      </div></td>
-                    </tr>
-                    <tr>
-                      <td style="font-weight:600;"></td>
-                      <td style="color:var(--text-secondary);font-family:'DM Mono',monospace;font-size:12px;"></td>
-                      <td><span class="badge badge-red"></span></td>
-                      <td><span class="badge badge-green"></span></td>
-                      <td style="color:var(--text-secondary);"></td>
-                      <td><div class="action-btns">
-                        <button class="btn btn-ghost btn-icon" title="Modifier"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-                        <button class="btn btn-ghost btn-icon" style="color:var(--accent-red);" title="Supprimer"><svg style="width:15px;height:15px;" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>
-                      </div></td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Onglet IA -->
-        <div class="tab-content-section" id="admin-ai">
-          <div class="ai-config">
-            <div class="ai-title">Configuration du moteur IA</div>
-            <div class="ai-sub">Paramètres du modèle de détection de fraude et d'analyse des risques</div>
-            <div class="ai-stat-row">
-              <div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Précision modèle fraude</div></div>
-              <div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Temps de réponse moyen</div></div>
-              <div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Modèle actif</div></div>
-            </div>
-          </div>
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Paramètres du modèle</div></div>
-            <div class="card-body" style="padding-top:0;">
-              <div class="settings-row">
-                <div><div class="settings-label">Seuil de détection fraude</div><div class="settings-desc">Score minimum pour signaler un dossier suspect</div></div>
-                <div style="display:flex;align-items:center;gap:12px;">
-                 <input class="form-control" type="range" min="0" max="100" value="70" style="width:120px;accent-color:#2e7d5e;" oninput="this.nextElementSibling.textContent=this.value+'%'">
-                  <span style="font-size:13px;font-weight:700;min-width:38px;font-family:'DM Mono',monospace;"></span>
-                </div>
-              </div>
-              <div class="settings-row">
-                <div><div class="settings-label">Apprentissage automatique</div><div class="settings-desc">Mise à jour continue du modèle avec nouveaux cas</div></div>
-                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-              </div>
-              <div class="settings-row">
-                <div><div class="settings-label">Analyse comportementale</div><div class="settings-desc">Détecter les patterns inhabituels dans les déclarations</div></div>
-                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-              </div>
-              <div class="settings-row">
-                <div><div class="settings-label">Vérification documentaire IA</div><div class="settings-desc">Analyser l'authenticité des documents soumis</div></div>
-                <div class="toggle-wrap"><div class="toggle" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-              </div>
-              <div class="settings-row" style="border-bottom:none;">
-                <div><div class="settings-label">Modèle de prédiction climatique</div><div class="settings-desc">Estimations des risques environnementaux à 5 ans</div></div>
-                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Onglet système -->
-        <div class="tab-content-section" id="admin-system">
-          <div class="card">
-            <div class="card-header" style="padding-bottom:16px;"><div class="card-title">Paramètres généraux</div></div>
-            <div class="card-body" style="padding-top:0;">
-              <div class="settings-row">
-                <div><div class="settings-label">Notifications par email</div><div class="settings-desc">Recevoir les alertes critiques par email</div></div>
-                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-              </div>
-              <div class="settings-row">
-                <div><div class="settings-label">Mode maintenance</div><div class="settings-desc">Restreindre l'accès pendant les opérations de maintenance</div></div>
-                <div class="toggle-wrap"><div class="toggle" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-              </div>
-              <div class="settings-row">
-                <div><div class="settings-label">Journalisation avancée</div><div class="settings-desc">Enregistrer toutes les actions des utilisateurs</div></div>
-                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-              </div>
-              <div class="settings-row">
-                <div><div class="settings-label">Authentification à deux facteurs</div><div class="settings-desc">Obligatoire pour tous les comptes administrateurs</div></div>
-                <div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-              </div>
-              <div class="settings-row" style="border-bottom:none;">
-                <div><div class="settings-label">Durée de session</div><div class="settings-desc">Déconnexion automatique après inactivité</div></div>
-                <select class="form-control" style="width:160px;">
-                  <option>30 minutes</option>
-                  <option selected>1 heure</option>
-                  <option>4 heures</option>
-                  <option>8 heures</option>
-                </select>
-              </div>
-            </div>
-          </div>
-          <div style="display:flex;gap:12px;margin-top:16px;">
-            <button class="btn btn-accent">
-              <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+</div>
+<div class="add-user-form" id="addUserForm" style="display:none;">
+<div style="font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text-primary);">Nouvel utilisateur</div>
+<div class="form-row">
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Nom complet</label>
+<input class="form-control" placeholder="Prénom Nom" type="text"/>
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Email</label>
+<input class="form-control" placeholder="email@assurance.fr" type="email"/>
+</div>
+<div class="form-group" style="margin-bottom:0;">
+<label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Rôle</label>
+<select class="form-control">
+<option>Sélectionner…</option>
+<option>Analyste</option>
+<option>Responsable</option>
+<option>Administrateur</option>
+</select>
+</div>
+<div style="display:flex;gap:8px;align-items:flex-end;">
+<button class="btn btn-accent" style="flex:1;">Créer</button>
+<button class="btn btn-outline" onclick="toggleAddUser()">Annuler</button>
+</div>
+</div>
+</div>
+<div class="card-body" style="padding-top:0;">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Nom</th>
+<th>Email</th>
+<th>Rôle</th>
+<th>Statut</th>
+<th>Dernière connexion</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="usersTableBody">
+<tr>
+<td style="font-weight:600;"></td>
+<td style="color:var(--text-secondary);font-family:'DM Mono',monospace;font-size:12px;"></td>
+<td><span class="badge badge-blue"></span></td>
+<td><span class="badge badge-green"></span></td>
+<td style="color:var(--text-secondary);"></td>
+<td><div class="action-btns">
+<button class="btn btn-ghost btn-icon" title="Modifier"><svg style="width:15px;height:15px;" viewbox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+<button class="btn btn-ghost btn-icon" style="color:var(--accent-red);" title="Supprimer"><svg style="width:15px;height:15px;" viewbox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg></button>
+</div></td>
+</tr>
+<tr>
+<td style="font-weight:600;"></td>
+<td style="color:var(--text-secondary);font-family:'DM Mono',monospace;font-size:12px;"></td>
+<td><span class="badge badge-purple"></span></td>
+<td><span class="badge badge-green"></span></td>
+<td style="color:var(--text-secondary);"></td>
+<td><div class="action-btns">
+<button class="btn btn-ghost btn-icon" title="Modifier"><svg style="width:15px;height:15px;" viewbox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+<button class="btn btn-ghost btn-icon" style="color:var(--accent-red);" title="Supprimer"><svg style="width:15px;height:15px;" viewbox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg></button>
+</div></td>
+</tr>
+<tr>
+<td style="font-weight:600;"></td>
+<td style="color:var(--text-secondary);font-family:'DM Mono',monospace;font-size:12px;"></td>
+<td><span class="badge badge-red"></span></td>
+<td><span class="badge badge-green"></span></td>
+<td style="color:var(--text-secondary);"></td>
+<td><div class="action-btns">
+<button class="btn btn-ghost btn-icon" title="Modifier"><svg style="width:15px;height:15px;" viewbox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg></button>
+<button class="btn btn-ghost btn-icon" style="color:var(--accent-red);" title="Supprimer"><svg style="width:15px;height:15px;" viewbox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"></path></svg></button>
+</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<!-- Onglet IA -->
+<div class="tab-content-section" id="admin-ai">
+<div class="ai-config">
+<div class="ai-title">Configuration du moteur IA</div>
+<div class="ai-sub">Paramètres du modèle de détection de fraude et d'analyse des risques</div>
+<div class="ai-stat-row">
+<div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Précision modèle fraude</div></div>
+<div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Temps de réponse moyen</div></div>
+<div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Modèle actif</div></div>
+</div>
+</div>
+<div class="card">
+<div class="card-header" style="padding-bottom:16px;"><div class="card-title">Paramètres du modèle</div></div>
+<div class="card-body" style="padding-top:0;">
+<div class="settings-row">
+<div><div class="settings-label">Seuil de détection fraude</div><div class="settings-desc">Score minimum pour signaler un dossier suspect</div></div>
+<div style="display:flex;align-items:center;gap:12px;">
+<input class="form-control" max="100" min="0" oninput="this.nextElementSibling.textContent=this.value+'%'" style="width:120px;accent-color:#2e7d5e;" type="range" value="70"/>
+<span style="font-size:13px;font-weight:700;min-width:38px;font-family:'DM Mono',monospace;"></span>
+</div>
+</div>
+<div class="settings-row">
+<div><div class="settings-label">Apprentissage automatique</div><div class="settings-desc">Mise à jour continue du modèle avec nouveaux cas</div></div>
+<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+</div>
+<div class="settings-row">
+<div><div class="settings-label">Analyse comportementale</div><div class="settings-desc">Détecter les patterns inhabituels dans les déclarations</div></div>
+<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+</div>
+<div class="settings-row">
+<div><div class="settings-label">Vérification documentaire IA</div><div class="settings-desc">Analyser l'authenticité des documents soumis</div></div>
+<div class="toggle-wrap"><div class="toggle" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+</div>
+<div class="settings-row" style="border-bottom:none;">
+<div><div class="settings-label">Modèle de prédiction climatique</div><div class="settings-desc">Estimations des risques environnementaux à 5 ans</div></div>
+<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Onglet système -->
+<div class="tab-content-section" id="admin-system">
+<div class="card">
+<div class="card-header" style="padding-bottom:16px;"><div class="card-title">Paramètres généraux</div></div>
+<div class="card-body" style="padding-top:0;">
+<div class="settings-row">
+<div><div class="settings-label">Notifications par email</div><div class="settings-desc">Recevoir les alertes critiques par email</div></div>
+<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+</div>
+<div class="settings-row">
+<div><div class="settings-label">Mode maintenance</div><div class="settings-desc">Restreindre l'accès pendant les opérations de maintenance</div></div>
+<div class="toggle-wrap"><div class="toggle" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+</div>
+<div class="settings-row">
+<div><div class="settings-label">Journalisation avancée</div><div class="settings-desc">Enregistrer toutes les actions des utilisateurs</div></div>
+<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+</div>
+<div class="settings-row">
+<div><div class="settings-label">Authentification à deux facteurs</div><div class="settings-desc">Obligatoire pour tous les comptes administrateurs</div></div>
+<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
+</div>
+<div class="settings-row" style="border-bottom:none;">
+<div><div class="settings-label">Durée de session</div><div class="settings-desc">Déconnexion automatique après inactivité</div></div>
+<select class="form-control" style="width:160px;">
+<option>30 minutes</option>
+<option selected="">1 heure</option>
+<option>4 heures</option>
+<option>8 heures</option>
+</select>
+</div>
+</div>
+</div>
+<div style="display:flex;gap:12px;margin-top:16px;">
+<button class="btn btn-accent">
+<svg viewbox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
               Sauvegarder
             </button>
-            <button class="btn btn-outline">Réinitialiser</button>
-          </div>
-        </div>
-
-      </div><!-- /page-admin -->
-
-    </main>
-  </div><!-- /main-content -->
-
+<button class="btn btn-outline">Réinitialiser</button>
+</div>
+</div>
+</div><!-- /page-admin -->
+</main>
+</div><!-- /main-content -->
 </div><!-- /app -->
-
-
 <!-- ================================================================
      SCRIPTS
      ================================================================ -->
@@ -1179,35 +866,8 @@ let allSinistres = [];
 
 async function loadSinistres() {
   try {
-    const [resData, resStats, resTypes] = await Promise.all([
-      fetch(`${API}/sinistres`),
-      fetch(`${API}/sinistres/stats`),
-      fetch(`${API}/sinistres/types`)
-    ]);
+    const resData = await fetch(`${API}/sinistres`);
     allSinistres = await resData.json();
-    const stats  = await resStats.json();
-    const types  = await resTypes.json();
-
-    // Remplir dropdown types avec vraies valeurs
-    const filterType = document.getElementById('filterType');
-    filterType.innerHTML = '<option value="">Tous les types</option>' +
-      types.map(t => `<option value="${t}">${t}</option>`).join('');
-
-    // Remplir dropdown statuts
-    const filterStatut = document.getElementById('filterStatut');
-    filterStatut.innerHTML = `<option value="">Tous les statuts</option>
-      <option value="En cours">En cours</option>
-      <option value="Cloture">Clôturé</option>
-      <option value="Ouvert">Ouvert</option>
-      <option value="Regle">Réglé</option>`;
-
-    document.getElementById('statTotal').textContent    = stats.total.toLocaleString('fr-FR');
-    document.getElementById('statSuspects').textContent = stats.suspects.toLocaleString('fr-FR');
-    document.getElementById('statHaute').textContent    = stats.priorite_haute.toLocaleString('fr-FR');
-    const m = stats.montant_total;
-    document.getElementById('statMontant').textContent  =
-      m >= 1_000_000 ? (m/1_000_000).toFixed(1)+' M DT' : m.toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT';
-
     renderSinistresTable(allSinistres);
   } catch(e) { console.error('Erreur sinistres:', e); }
 }
@@ -1876,82 +1536,76 @@ function setCarteMetric(m, btn) {
   renderCarteTop5(m);
 }
 </script>
-
 <!-- PANEL NOTIFICATIONS -->
 <div class="tp-panel" id="notifPanel">
-  <div class="tp-panel-header">
-    <span class="tp-panel-title">🔔 Notifications</span>
-    <button class="tp-panel-close" onclick="closePanel('notifPanel')">✕</button>
-  </div>
-  <div class="tp-panel-body" id="notifList">
-    <div class="notif-item">
-      <div class="notif-icon red"><svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
-      <div class="notif-text"><div class="notif-title">Fraudes en attente de validation</div><div class="notif-sub">Chargement...</div></div>
-      <div class="notif-unread"></div>
-    </div>
-    <div class="notif-item">
-      <div class="notif-icon yellow"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-      <div class="notif-text"><div class="notif-title">Sinistres en cours</div><div class="notif-sub">Chargement...</div></div>
-      <div class="notif-unread"></div>
-    </div>
-    <div class="notif-item">
-      <div class="notif-icon blue"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-      <div class="notif-text"><div class="notif-title">Zones climatiques à risque élevé</div><div class="notif-sub">Chargement...</div></div>
-      <div class="notif-unread"></div>
-    </div>
-    <div class="notif-item">
-      <div class="notif-icon green"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
-      <div class="notif-text"><div class="notif-title">Taux de résolution</div><div class="notif-sub">Chargement...</div></div>
-    </div>
-  </div>
-  <div class="notif-footer" onclick="goTo('fraude', document.querySelector('.nav-item:nth-child(3)')); closePanel('notifPanel')">Voir tous les dossiers →</div>
+<div class="tp-panel-header">
+<span class="tp-panel-title">🔔 Notifications</span>
+<button class="tp-panel-close" onclick="closePanel('notifPanel')">✕</button>
 </div>
-
+<div class="tp-panel-body" id="notifList">
+<div class="notif-item">
+<div class="notif-icon red"><svg viewbox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" x2="12" y1="9" y2="13"></line><line x1="12" x2="12.01" y1="17" y2="17"></line></svg></div>
+<div class="notif-text"><div class="notif-title">Fraudes en attente de validation</div><div class="notif-sub">Chargement...</div></div>
+<div class="notif-unread"></div>
+</div>
+<div class="notif-item">
+<div class="notif-icon yellow"><svg viewbox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg></div>
+<div class="notif-text"><div class="notif-title">Sinistres en cours</div><div class="notif-sub">Chargement...</div></div>
+<div class="notif-unread"></div>
+</div>
+<div class="notif-item">
+<div class="notif-icon blue"><svg viewbox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></div>
+<div class="notif-text"><div class="notif-title">Zones climatiques à risque élevé</div><div class="notif-sub">Chargement...</div></div>
+<div class="notif-unread"></div>
+</div>
+<div class="notif-item">
+<div class="notif-icon green"><svg viewbox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
+<div class="notif-text"><div class="notif-title">Taux de résolution</div><div class="notif-sub">Chargement...</div></div>
+</div>
+</div>
+<div class="notif-footer" onclick="goTo('fraude', document.querySelector('.nav-item:nth-child(3)')); closePanel('notifPanel')">Voir tous les dossiers →</div>
+</div>
 <!-- PANEL RECHERCHE -->
 <div class="tp-panel" id="searchPanel" style="min-width:380px;">
-  <div class="tp-panel-header">
-    <span class="tp-panel-title">🔍 Recherche globale</span>
-    <button class="tp-panel-close" onclick="closePanel('searchPanel')">✕</button>
-  </div>
-  <div class="search-panel-input-wrap">
-    <svg viewBox="0 0 24 24" style="width:16px;height:16px;color:#9ca3af;flex-shrink:0;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    <input class="search-panel-input" id="searchPanelInput" type="text" placeholder="Rechercher un sinistre, assuré, gouvernorat…" oninput="doGlobalSearch(this.value)" autofocus>
-  </div>
-  <div class="search-results" id="searchResults">
-    <div class="search-empty">Tapez pour rechercher…</div>
-  </div>
+<div class="tp-panel-header">
+<span class="tp-panel-title">🔍 Recherche globale</span>
+<button class="tp-panel-close" onclick="closePanel('searchPanel')">✕</button>
 </div>
-
+<div class="search-panel-input-wrap">
+<svg style="width:16px;height:16px;color:#9ca3af;flex-shrink:0;" viewbox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" x2="16.65" y1="21" y2="16.65"></line></svg>
+<input autofocus="" class="search-panel-input" id="searchPanelInput" oninput="doGlobalSearch(this.value)" placeholder="Rechercher un sinistre, assuré, gouvernorat…" type="text"/>
+</div>
+<div class="search-results" id="searchResults">
+<div class="search-empty">Tapez pour rechercher…</div>
+</div>
+</div>
 <!-- PANEL PROFIL -->
 <div class="tp-panel" id="profilePanel">
-  <div class="profile-header">
-    <div class="profile-avatar-big" id="profileAvatarBig">—</div>
-    <div class="profile-name" id="profileName">—</div>
-    <div class="profile-email" id="profileEmail">—</div>
-    <span class="badge" id="profileBadge">—</span>
-  </div>
-  <div class="profile-body">
-    <div class="profile-row"><span class="profile-label">Rôle</span><span class="profile-val" id="profileRole">—</span></div>
-    <div class="profile-row"><span class="profile-label">Statut</span><span class="profile-val" style="color:#10b981;">● Connecté</span></div>
-    <div class="profile-row"><span class="profile-label">Session</span><span class="profile-val" id="profileSession">—</span></div>
-  </div>
-  <button class="profile-logout" onclick="closePanel('profilePanel'); logout()">
-    <svg viewBox="0 0 24 24" style="width:14px;height:14px;display:inline;margin-right:6px;"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+<div class="profile-header">
+<div class="profile-avatar-big" id="profileAvatarBig">—</div>
+<div class="profile-name" id="profileName">—</div>
+<div class="profile-email" id="profileEmail">—</div>
+<span class="badge" id="profileBadge">—</span>
+</div>
+<div class="profile-body">
+<div class="profile-row"><span class="profile-label">Rôle</span><span class="profile-val" id="profileRole">—</span></div>
+<div class="profile-row"><span class="profile-label">Statut</span><span class="profile-val" style="color:#10b981;">● Connecté</span></div>
+<div class="profile-row"><span class="profile-label">Session</span><span class="profile-val" id="profileSession">—</span></div>
+</div>
+<button class="profile-logout" onclick="closePanel('profilePanel'); logout()">
+<svg style="width:14px;height:14px;display:inline;margin-right:6px;" viewbox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line></svg>
     Déconnexion
   </button>
 </div>
-
 <!-- MODAL SINISTRE -->
 <div class="modal-overlay" id="sinistre-modal" onclick="closeSinistreModal(event)">
-  <div class="modal-box">
-    <div class="modal-header">
-      <div class="modal-title" id="modal-title">Détail sinistre</div>
-      <button class="modal-close" onclick="document.getElementById('sinistre-modal').classList.remove('open')">✕</button>
-    </div>
-    <div id="modal-content"></div>
-  </div>
+<div class="modal-box">
+<div class="modal-header">
+<div class="modal-title" id="modal-title">Détail sinistre</div>
+<button class="modal-close" onclick="document.getElementById('sinistre-modal').classList.remove('open')">✕</button>
 </div>
-
-
+<div id="modal-content"></div>
+</div>
+</div>
 </body>
 </html>
