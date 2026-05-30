@@ -100,7 +100,7 @@
 <!-- PANNEAU GAUCHE -->
 <div class="login-left">
 <div class="login-left-logo">
-<img alt="SmartAssur logo" src="SmartAssur.png"/>
+<img alt="SmartAssur logo" src="/static/logo.jpeg" style="max-width:240px; max-height:90px; object-fit:contain;"/>
 </div>
 <div class="login-left-slogan">Optimiser les décisions,<br/>maîtriser les risques !</div>
 </div>
@@ -122,20 +122,37 @@
 <input autocomplete="current-password" class="form-input" id="loginPassword" placeholder="Mot de passe" type="password"/>
 </div>
 </div>
+
 <!--compte de demo-->
 <div class="demo-info">
 <div class="demo-info-title">Comptes de démonstration</div>
 <div class="demo-row">
-<span class="demo-row-label"><span class="badge badge-blue demo-row-badge">Responsable agence</span></span>
-<span class="demo-row-creds" onclick="fillCredentials('responsableagence@assurance.com','demo123')" title="Cliquer pour remplir">responsableagence@assurance.com / demo123</span>
-</div>
-<div class="demo-row">
-<span class="demo-row-label"><span class="badge badge-purple demo-row-badge">Responsable  siège</span></span>
-<span class="demo-row-creds" onclick="fillCredentials('responsable siège@assurance.com','demo123')" title="Cliquer pour remplir">responsablesiège@assurance.com / demo123</span>
-</div>
-<div class="demo-row">
 <span class="demo-row-label"><span class="badge badge-red demo-row-badge">Admin</span></span>
 <span class="demo-row-creds" onclick="fillCredentials('admin@assurance.com','demo123')" title="Cliquer pour remplir">admin@assurance.com / demo123</span>
+</div>
+<div class="demo-row">
+<span class="demo-row-label"><span class="badge badge-purple demo-row-badge">Resp. Siège</span></span>
+<span class="demo-row-creds" onclick="fillCredentials('responsablesiege@assurance.com','demo123')" title="Cliquer pour remplir">responsablesiege@assurance.com / demo123</span>
+</div>
+<div class="demo-info-title" style="margin-top:10px;font-size:11px;color:#6b7280;">Responsables Agence (exemples)</div>
+<div class="demo-row">
+<span class="demo-row-label"><span class="badge badge-blue demo-row-badge">Bizerte</span></span>
+<span class="demo-row-creds" onclick="fillCredentials('agence.bizerte@assurance.com','biat01')" title="Cliquer pour remplir">agence.bizerte@assurance.com / biat01</span>
+</div>
+<div class="demo-row">
+<span class="demo-row-label"><span class="badge badge-blue demo-row-badge">Ariana</span></span>
+<span class="demo-row-creds" onclick="fillCredentials('agence.ariana@assurance.com','biat03')" title="Cliquer pour remplir">agence.ariana@assurance.com / biat03</span>
+</div>
+<div class="demo-row">
+<span class="demo-row-label"><span class="badge badge-blue demo-row-badge">Nabeul</span></span>
+<span class="demo-row-creds" onclick="fillCredentials('agence.nabeul@assurance.com','biat11')" title="Cliquer pour remplir">agence.nabeul@assurance.com / biat11</span>
+</div>
+<div class="demo-row">
+<span class="demo-row-label"><span class="badge badge-blue demo-row-badge">Sfax Gremda</span></span>
+<span class="demo-row-creds" onclick="fillCredentials('agence.sfaxgremda@assurance.com','biat18')" title="Cliquer pour remplir">agence.sfaxgremda@assurance.com / biat18</span>
+</div>
+<div style="font-size:11px;color:#9ca3af;margin-top:4px;padding:0 4px;">
+  ℹ️ 25 agences disponibles — format : agence.XXX@assurance.com / biatXX
 </div>
 </div>
 <!--boutton se connecter-->
@@ -156,6 +173,7 @@
 <aside class="sidebar" id="sidebar">
 <div class="sidebar-header">
 <div class="brand">
+<img src="/static/SmartAssur.png" alt="SmartAssur" style="max-width:140px;max-height:48px;object-fit:contain;margin-bottom:8px;" onerror="this.style.display='none'"/>
 </div>
 <div class="user-card">
 <div class="user-name" id="userName">—</div>
@@ -183,6 +201,14 @@
 <div class="nav-item" onclick="goTo('climat',this)">
 <svg viewbox="0 0 24 24"><line x1="8" x2="8" y1="19" y2="21"></line><line x1="8" x2="8" y1="13" y2="15"></line><line x1="16" x2="16" y1="19" y2="21"></line><line x1="16" x2="16" y1="13" y2="15"></line><line x1="12" x2="12" y1="21" y2="23"></line><line x1="12" x2="12" y1="15" y2="17"></line><path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25"></path></svg>
         Risque Climatique
+      </div>
+<div class="nav-item" onclick="goTo('ml',this)">
+<svg viewbox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        Détection Fraude
+      </div>
+<div class="nav-item" onclick="goTo('prediction',this)">
+<svg viewbox="0 0 24 24" style="width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Prédiction Sinistres
       </div>
 <div class="nav-item admin-only" id="adminNav" onclick="goTo('admin',this)" style="display:none;">
 <svg viewbox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
@@ -222,7 +248,7 @@
 <main class="page-content">
 <!-- ===== DASHBOARD GLOBAL ===== -->
 <div class="page active" id="page-dashboard">
-<iframe allowfullscreen="true" frameborder="0" src="https://app.powerbi.com/reportEmbed?reportId=38b4d503-c0b1-43d7-b6b3-383ec7a4ecb1&amp;autoAuth=true&amp;ctid=dbd6664d-4eb9-46eb-99d8-5c43ba153c61&amp;pageName=e3db6922704a263bbda5" style="height:calc(100vh - 60px);border:none;display:block;" title="Dashboard Global" width="100%"></iframe>
+<iframe id="pbi-dashboard" allowfullscreen="true" frameborder="0" src="" style="height:calc(100vh - 60px);border:none;display:block;" title="Dashboard Global" width="100%"></iframe>
 
 
 
@@ -268,16 +294,37 @@
 </div>
 <!-- ===== ANALYSE SINISTRES ===== -->
 <div class="page" id="page-sinistres">
-<iframe allowfullscreen="true" frameborder="0" src="https://app.powerbi.com/reportEmbed?reportId=38b4d503-c0b1-43d7-b6b3-383ec7a4ecb1&amp;autoAuth=true&amp;ctid=dbd6664d-4eb9-46eb-99d8-5c43ba153c61&amp;pageName=2861f4edb287892d6501" style="height:calc(100vh - 60px);border:none;display:block;" title="Analyse Sinistres" width="100%"></iframe>
+<iframe id="pbi-sinistres" allowfullscreen="true" frameborder="0" src=""
+style="height:calc(100vh - 60px);border:none;display:block;" title="Analyse Sinistres" width="100%"></iframe>
 
 
 <div class="card">
-<div class="card-header" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;">
+<div class="card-header" style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;">
 <div class="card-title">Liste des sinistres</div>
-<button class="btn btn-accent">
+<button class="btn btn-accent" onclick="exportSinistres()">
 <svg viewbox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>
               Exporter
             </button>
+</div>
+<!-- Barre de filtres -->
+<div style="display:flex;gap:10px;flex-wrap:wrap;padding:0 0 14px 0;align-items:center;">
+  <input class="form-control search-input" id="sinSearchInput" placeholder="🔍 Rechercher (n°, assuré, zone…)" style="flex:1;min-width:180px;max-width:280px;" oninput="filterSinistres()" type="text"/>
+  <select class="form-control" id="filterType" onchange="filterSinistres()" style="min-width:150px;max-width:200px;">
+    <option value="">Tous les types</option>
+  </select>
+  <select class="form-control" id="filterStatut" onchange="filterSinistres()" style="min-width:130px;">
+    <option value="">Tous les statuts</option>
+    <option value="En cours">En cours</option>
+    <option value="Cloture">Clôturé</option>
+    <option value="Regle">Réglé</option>
+    <option value="Ouvert">Ouvert</option>
+  </select>
+  <select class="form-control" id="filterPrio" onchange="filterSinistres()" style="min-width:130px;">
+    <option value="">Toutes priorités</option>
+    <option value="Haute">Haute</option>
+    <option value="Normale">Normale</option>
+  </select>
+  <button class="btn btn-outline" onclick="resetFiltresSinistres()" style="white-space:nowrap;">✕ Réinitialiser</button>
 </div>
 <div class="card-body" style="padding-top:0;">
 <div class="table-wrap">
@@ -301,31 +348,49 @@
 </tbody>
 </table>
 </div>
+<!-- Pagination -->
+<div id="sinistresPagination" style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;gap:8px;flex-wrap:wrap;">
+  <span id="paginationInfo" style="font-size:12px;color:var(--text-secondary);"></span>
+  <div style="display:flex;gap:6px;align-items:center;">
+    <button class="btn btn-outline" id="btnPrevPage" onclick="changePage(-1)" style="padding:4px 12px;font-size:12px;">‹ Précédent</button>
+    <span id="paginationPages" style="display:flex;gap:4px;"></span>
+    <button class="btn btn-outline" id="btnNextPage" onclick="changePage(1)" style="padding:4px 12px;font-size:12px;">Suivant ›</button>
+  </div>
+</div>
 </div>
 </div>
 </div>
 <!-- ===== DASHBOARD FRAUDE ===== -->
 <div class="page" id="page-fraude">
-<iframe allowfullscreen="true" frameborder="0" src="https://app.powerbi.com/reportEmbed?reportId=38b4d503-c0b1-43d7-b6b3-383ec7a4ecb1&amp;autoAuth=true&amp;ctid=dbd6664d-4eb9-46eb-99d8-5c43ba153c61&amp;pageName=edf0de40eac788300450" style="height:calc(100vh - 60px);border:none;display:block;" title="Dashboard Fraudes" width="100%"></iframe>
+<iframe id="pbi-fraude" allowfullscreen="true" frameborder="0" src="" style="height:calc(100vh - 60px);border:none;display:block;" title="Dashboard Fraudes" width="100%"></iframe>
 
 
 
 </div>
 <!-- ===== RISQUE CLIMATIQUE ===== -->
 <div class="page" id="page-climat">
-<iframe allowfullscreen="true" frameborder="0" src="https://app.powerbi.com/reportEmbed?reportId=38b4d503-c0b1-43d7-b6b3-383ec7a4ecb1&amp;autoAuth=true&amp;ctid=dbd6664d-4eb9-46eb-99d8-5c43ba153c61&amp;pageName=16c43d2a387a33eac97b" style="height:calc(100vh - 60px);border:none;display:block;" title="Risque Climatique" width="100%"></iframe>
+<iframe id="pbi-climat" allowfullscreen="true" frameborder="0" src="" style="height:calc(100vh - 60px);border:none;display:block;" title="Risque Climatique" width="100%"></iframe>
 
 
 
 
 
 </div>
+
 <!-- ===== ADMINISTRATION ===== -->
 <div class="page" id="page-admin">
 <div class="tab-pills">
 <span class="tab-pill active" onclick="switchTab('admin','users',this)">Gestion des utilisateurs</span>
-<span class="tab-pill" onclick="switchTab('admin','ai',this)">Configuration IA</span>
-<span class="tab-pill" onclick="switchTab('admin','system',this)">Paramètres système</span>
+<!--
+  FONCTIONNALITES A IMPLEMENTER DANS UNE VERSION FUTURE :
+  - Configuration IA : parametres des modules de detection fraude, apprentissage automatique, prediction climatique
+  - Parametres systeme : notifications email, authentification 2FA, journalisation avancee
+
+  Pour les reactiver, decommenter les deux lignes ci-dessous :
+
+  <span class="tab-pill" onclick="switchTab('admin','ai',this)">Configuration IA</span>
+  <span class="tab-pill" onclick="switchTab('admin','system',this)">Parametres systeme</span>
+-->
 </div>
 <!-- Onglet utilisateurs -->
 <div class="tab-content-section active" id="admin-users">
@@ -342,23 +407,54 @@
 <div class="form-row">
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Nom complet</label>
-<input class="form-control" placeholder="Prénom Nom" type="text"/>
+<input class="form-control" id="newUserNom" placeholder="Prénom Nom" type="text"/>
 </div>
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Email</label>
-<input class="form-control" placeholder="email@assurance.fr" type="email"/>
+<input class="form-control" id="newUserEmail" placeholder="email@assurance.fr" type="email"/>
 </div>
 <div class="form-group" style="margin-bottom:0;">
 <label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Rôle</label>
-<select class="form-control">
-<option>Sélectionner…</option>
-<option>Analyste</option>
-<option>Responsable</option>
-<option>Administrateur</option>
+<select class="form-control" id="newUserRole" onchange="toggleNomAgenceField()">
+<option value="">Sélectionner…</option>
+<option value="Responsable Agence">Responsable Agence</option>
+<option value="Responsable Siège">Responsable Siège</option>
+<option value="Administrateur">Administrateur</option>
+</select>
+</div>
+<div class="form-group" id="nomAgenceGroup" style="margin-bottom:0;display:none;">
+<label class="form-label" style="font-size:12px;display:block;margin-bottom:4px;">Nom Agence</label>
+<select class="form-control" id="newUserNomAgence">
+<option value="">Sélectionner une agence…</option>
+<option value="Agence Bizerte">Agence Bizerte</option>
+<option value="Agence Mateur">Agence Mateur</option>
+<option value="Agence Ariana">Agence Ariana</option>
+<option value="Agence Carthage">Agence Carthage</option>
+<option value="Agence Tunis Lac 1">Agence Tunis Lac 1</option>
+<option value="Agence Tunis Lac 2">Agence Tunis Lac 2</option>
+<option value="Agence Tunis Jean Jaures">Agence Tunis Jean Jaures</option>
+<option value="Agence Tunis Cite el Khadhra">Agence Tunis Cite el Khadhra</option>
+<option value="Agence Megrine">Agence Megrine</option>
+<option value="Agence Ben Arous Nouvelle Medina">Agence Ben Arous Nouvelle Medina</option>
+<option value="Agence Nabeul">Agence Nabeul</option>
+<option value="Agence Mrezga">Agence Mrezga</option>
+<option value="Agence Sousse Centre">Agence Sousse Centre</option>
+<option value="Agence Sousse Khezama">Agence Sousse Khezama</option>
+<option value="Agence Monastir">Agence Monastir</option>
+<option value="Agence Mahdia">Agence Mahdia</option>
+<option value="Agence Sfax Chaker">Agence Sfax Chaker</option>
+<option value="Agence Sfax Gremda">Agence Sfax Gremda</option>
+<option value="Agence Sfax El Arwika">Agence Sfax El Arwika</option>
+<option value="Agence Gabes">Agence Gabes</option>
+<option value="Agence Djerba Midoun">Agence Djerba Midoun</option>
+<option value="Centre Expertise Automobile Sfax Gremda">Centre Expertise Auto Sfax Gremda</option>
+<option value="Centre Expertise Automobile Tunis Lac">Centre Expertise Auto Tunis Lac</option>
+<option value="Agence Soukra">Agence Soukra</option>
+<option value="Agence Sfax Centre">Agence Sfax Centre</option>
 </select>
 </div>
 <div style="display:flex;gap:8px;align-items:flex-end;">
-<button class="btn btn-accent" style="flex:1;">Créer</button>
+<button class="btn btn-accent" onclick="creerUtilisateur()" style="flex:1;">Créer</button>
 <button class="btn btn-outline" onclick="toggleAddUser()">Annuler</button>
 </div>
 </div>
@@ -418,83 +514,36 @@
 </div>
 <!-- Onglet IA -->
 <div class="tab-content-section" id="admin-ai">
-<div class="ai-config">
-<div class="ai-title">Configuration du moteur IA</div>
-<div class="ai-sub">Paramètres du modèle de détection de fraude et d'analyse des risques</div>
-<div class="ai-stat-row">
-<div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Précision modèle fraude</div></div>
-<div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Temps de réponse moyen</div></div>
-<div class="ai-stat"><div class="ai-stat-val"></div><div class="ai-stat-label">Modèle actif</div></div>
-</div>
-</div>
-<div class="card">
-<div class="card-header" style="padding-bottom:16px;"><div class="card-title">Paramètres du modèle</div></div>
-<div class="card-body" style="padding-top:0;">
-<div class="settings-row">
-<div><div class="settings-label">Seuil de détection fraude</div><div class="settings-desc">Score minimum pour signaler un dossier suspect</div></div>
-<div style="display:flex;align-items:center;gap:12px;">
-<input class="form-control" max="100" min="0" oninput="this.nextElementSibling.textContent=this.value+'%'" style="width:120px;accent-color:#2e7d5e;" type="range" value="70"/>
-<span style="font-size:13px;font-weight:700;min-width:38px;font-family:'DM Mono',monospace;"></span>
-</div>
-</div>
-<div class="settings-row">
-<div><div class="settings-label">Apprentissage automatique</div><div class="settings-desc">Mise à jour continue du modèle avec nouveaux cas</div></div>
-<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-</div>
-<div class="settings-row">
-<div><div class="settings-label">Analyse comportementale</div><div class="settings-desc">Détecter les patterns inhabituels dans les déclarations</div></div>
-<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-</div>
-<div class="settings-row">
-<div><div class="settings-label">Vérification documentaire IA</div><div class="settings-desc">Analyser l'authenticité des documents soumis</div></div>
-<div class="toggle-wrap"><div class="toggle" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-</div>
-<div class="settings-row" style="border-bottom:none;">
-<div><div class="settings-label">Modèle de prédiction climatique</div><div class="settings-desc">Estimations des risques environnementaux à 5 ans</div></div>
-<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-</div>
-</div>
+<!-- ⏳ Fonctionnalité en cours de développement — par manque de temps, cette section sera implémentée dans une version future du projet. -->
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center;gap:16px;">
+  <div style="font-size:48px;">🚧</div>
+  <div style="font-size:18px;font-weight:700;color:var(--text-primary);">Configuration IA — En cours de développement</div>
+  <div style="font-size:14px;color:var(--text-secondary);max-width:480px;line-height:1.6;">
+    Par manque de temps, cette fonctionnalité n'a pas pu être finalisée dans le cadre de ce projet.<br/>
+    Elle sera implémentée dans une <strong>version future</strong> de SmartAssur.
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+    <span style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:600;">🎯 Détection fraude par IA</span>
+    <span style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:600;">🧠 Apprentissage automatique</span>
+    <span style="background:#fefce8;color:#854d0e;border:1px solid #fde68a;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:600;">🌡️ Prédiction climatique</span>
+  </div>
 </div>
 </div>
 <!-- Onglet système -->
 <div class="tab-content-section" id="admin-system">
-<div class="card">
-<div class="card-header" style="padding-bottom:16px;"><div class="card-title">Paramètres généraux</div></div>
-<div class="card-body" style="padding-top:0;">
-<div class="settings-row">
-<div><div class="settings-label">Notifications par email</div><div class="settings-desc">Recevoir les alertes critiques par email</div></div>
-<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-</div>
-<div class="settings-row">
-<div><div class="settings-label">Mode maintenance</div><div class="settings-desc">Restreindre l'accès pendant les opérations de maintenance</div></div>
-<div class="toggle-wrap"><div class="toggle" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-</div>
-<div class="settings-row">
-<div><div class="settings-label">Journalisation avancée</div><div class="settings-desc">Enregistrer toutes les actions des utilisateurs</div></div>
-<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-</div>
-<div class="settings-row">
-<div><div class="settings-label">Authentification à deux facteurs</div><div class="settings-desc">Obligatoire pour tous les comptes administrateurs</div></div>
-<div class="toggle-wrap"><div class="toggle on" onclick="toggleSwitch(this)"><div class="toggle-knob"></div></div></div>
-</div>
-<div class="settings-row" style="border-bottom:none;">
-<div><div class="settings-label">Durée de session</div><div class="settings-desc">Déconnexion automatique après inactivité</div></div>
-<select class="form-control" style="width:160px;">
-<option>30 minutes</option>
-<option selected="">1 heure</option>
-<option>4 heures</option>
-<option>8 heures</option>
-</select>
-</div>
-</div>
-</div>
-<div style="display:flex;gap:12px;margin-top:16px;">
-<button class="btn btn-accent">
-<svg viewbox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-              Sauvegarder
-            </button>
-<button class="btn btn-outline">Réinitialiser</button>
-</div>
+<!-- ⏳ Fonctionnalité en cours de développement — par manque de temps, cette section sera implémentée dans une version future du projet. -->
+<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;text-align:center;gap:16px;">
+  <div style="font-size:48px;">⚙️</div>
+  <div style="font-size:18px;font-weight:700;color:var(--text-primary);">Paramètres système — En cours de développement</div>
+  <div style="font-size:14px;color:var(--text-secondary);max-width:480px;line-height:1.6;">
+    Par manque de temps, cette fonctionnalité n'a pas pu être finalisée dans le cadre de ce projet.<br/>
+    Elle sera implémentée dans une <strong>version future</strong> de SmartAssur.
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
+    <span style="background:#f0fdf4;color:#166534;border:1px solid #bbf7d0;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:600;">🔔 Notifications email</span>
+    <span style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:600;">🔐 Authentification 2FA</span>
+    <span style="background:#fefce8;color:#854d0e;border:1px solid #fde68a;border-radius:99px;padding:4px 14px;font-size:12px;font-weight:600;">📋 Journalisation avancée</span>
+  </div>
 </div>
 </div><!-- /page-admin -->
 </main>
@@ -506,24 +555,190 @@
 <script src="/static/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-const API = 'http://127.0.0.1:5000/api';
+/* ================================================================
+   CONFIGURATION POWER BI — nouveau rapport (reportId + ctid mis à jour)
+   ================================================================ */
+const PBI_REPORT_ID = '0a1afd94-1046-4481-b6ce-9e2f5437286a';
+const PBI_CTID      = '8ba21021-cbf0-4b53-94c5-98cd97b6e887';
+
+// pageNames de chaque page du rapport Power BI
+// Les 4 premiers sont issus de l'ancien rapport (identiques après migration)
+// Les 2 derniers (ml, prediction) : renseigner les vrais pageNames Power BI ici ↓
+const PBI_PAGES = {
+  dashboard : 'e3db6922704a263bbda5',   // Dashboard Global
+  sinistres : '2861f4edb287892d6501',   // Analyse Sinistres
+  fraude    : 'edf0de40eac788300450',   // Dashboard Fraudes
+  climat    : '16c43d2a387a33eac97b',   // Risque Climatique
+  ml        : 'fa1ea7993c7d8e8ec094',   // Dashboard Détection Fraudes
+  prediction: 'ba1b6a0347e44705f018'    // Prédiction des Sinistres
+};
+
+// ─── Comptes des 25 Responsables Agence ─────────────────────────────────────
+// Format : email → { password, code, nom, badgeClass }
+// code_agence = valeur exacte dans la colonne agences/code_agence du modèle Power BI
+const COMPTES_AGENCES = {
+  'agence.bizerte@assurance.com'     : { password:'biat01',  code:'BIAT01', nom:'Agence Bizerte' },
+  'agence.mateur@assurance.com'      : { password:'biat02',  code:'BIAT02', nom:'Agence Mateur' },
+  'agence.ariana@assurance.com'      : { password:'biat03',  code:'BIAT03', nom:'Agence Ariana' },
+  'agence.carthage@assurance.com'    : { password:'biat04',  code:'BIAT04', nom:'Agence Carthage' },
+  'agence.tunislag1@assurance.com'   : { password:'biat05',  code:'BIAT05', nom:'Agence Tunis Lac 1' },
+  'agence.tunislag2@assurance.com'   : { password:'biat06',  code:'BIAT06', nom:'Agence Tunis Lac 2' },
+  'agence.jeanjaures@assurance.com'  : { password:'biat07',  code:'BIAT07', nom:'Agence Tunis Jean Jaures' },
+  'agence.citekhadhra@assurance.com' : { password:'biat08',  code:'BIAT08', nom:'Agence Tunis Cite el Khadhra' },
+  'agence.megrine@assurance.com'     : { password:'biat09',  code:'BIAT09', nom:'Agence Megrine' },
+  'agence.benarous@assurance.com'    : { password:'biat10',  code:'BIAT10', nom:'Agence Ben Arous Nouvelle Medina' },
+  'agence.nabeul@assurance.com'      : { password:'biat11',  code:'BIAT11', nom:'Agence Nabeul' },
+  'agence.mrezga@assurance.com'      : { password:'biat12',  code:'BIAT12', nom:'Agence Mrezga' },
+  'agence.soussecentre@assurance.com': { password:'biat13',  code:'BIAT13', nom:'Agence Sousse Centre' },
+  'agence.soussekh@assurance.com'    : { password:'biat14',  code:'BIAT14', nom:'Agence Sousse Khezama' },
+  'agence.monastir@assurance.com'    : { password:'biat15',  code:'BIAT15', nom:'Agence Monastir' },
+  'agence.mahdia@assurance.com'      : { password:'biat16',  code:'BIAT16', nom:'Agence Mahdia' },
+  'agence.sfaxchaker@assurance.com'  : { password:'biat17',  code:'BIAT17', nom:'Agence Sfax Chaker' },
+  'agence.sfaxgremda@assurance.com'  : { password:'biat18',  code:'BIAT18', nom:'Agence Sfax Gremda' },
+  'agence.sfaxarwika@assurance.com'  : { password:'biat19',  code:'BIAT19', nom:'Agence Sfax El Arwika' },
+  'agence.gabes@assurance.com'       : { password:'biat20',  code:'BIAT20', nom:'Agence Gabes' },
+  'agence.djerba@assurance.com'      : { password:'biat21',  code:'BIAT21', nom:'Agence Djerba Midoun' },
+  'agence.centreexpsf@assurance.com' : { password:'biat22',  code:'BIAT22', nom:'Centre Expertise Automobile Sfax Gremda' },
+  'agence.centreexptl@assurance.com' : { password:'biat23',  code:'BIAT23', nom:'Centre Expertise Automobile Tunis Lac' },
+  'agence.soukra@assurance.com'      : { password:'biat24',  code:'BIAT24', nom:'Agence Soukra' },
+  'agence.sfaxcentre@assurance.com'  : { password:'biat25',  code:'BIAT25', nom:'Agence Sfax Centre' },
+};
+
+// Lookup rapide email → info agence (utilisé par buildPbiUrl)
+function getAgenceByEmail(email) {
+  return COMPTES_AGENCES[email] || null;
+}
+
+/**
+ * Construit l'URL Power BI Embed pour une page donnée.
+ * Pour le Responsable Agence : applique un filtre sur code_agence via l'URL.
+ *
+ * ⚠️  Le filtre URL Power BI fonctionne avec autoAuth=true UNIQUEMENT si
+ *     le rapport est publié en accès public ou si l'utilisateur a un rôle PBI.
+ *     Si le filtre est ignoré → configurer la RLS dans Power BI Desktop.
+ *
+ * Format filtre PBI : ?filter=Table/Colonne eq 'Valeur'
+ * (sans $, sans encodeURIComponent sur le nom de colonne, sans guillemets encodés)
+ */
+// Pages où le filtre agence s'applique
+const PAGES_AVEC_FILTRE = ['dashboard', 'sinistres', 'fraude', 'climat'];
+
+function buildPbiUrl(pageKey, user) {
+  const pageName = PBI_PAGES[pageKey];
+
+  // ── Responsable Agence + page filtrable ──────────────────────────────────
+  // On utilise la vue filtrée : rapport publié avec filtre permanent par agence
+  // via l'URL de partage Power BI (bookmarks ou pages filtrées par agence)
+  //
+  // APPROCHE FINALE : on passe le nom_agence en paramètre ?filter= ET
+  // on ajoute également un paramètre custom pour que Flask puisse logger.
+  // Le vrai filtrage côté PBI se fait via RLS + un utilisateur fictif par agence.
+  //
+  // Pour contourner la limitation autoAuth, on utilise l'URL de rapport
+  // avec le paramètre &filter= au format JSON encodé (méthode alternative).
+
+  const nomAgence = (user && user.role === 'responsable agence' && user.nom_agence
+    && PAGES_AVEC_FILTRE.includes(pageKey))
+    ? user.nom_agence
+    : null;
+
+  let url = `https://app.powerbi.com/reportEmbed`
+    + `?reportId=${PBI_REPORT_ID}`
+    + `&autoAuth=true`
+    + `&ctid=${PBI_CTID}`
+    + `&pageName=${pageName}`
+    + `&navContentPaneEnabled=false`
+    + `&filterPaneEnabled=false`;
+
+  if (nomAgence) {
+    // Format alternatif : encodage correct du filtre PBI
+    // Table = db_assurance_biatt agences (nom exact vu dans le modèle sémantique)
+    // Colonne = nom_agence
+    const tableEnc = encodeURIComponent('db_assurance_biatt agences');
+    const colEnc   = encodeURIComponent('nom_agence');
+    const valEnc   = encodeURIComponent(nomAgence);
+    url += `&$filter=${tableEnc}/${colEnc} eq '${valEnc}'`;
+    console.log('[PBI URL]', url);
+  }
+
+  return url;
+}
+
+/**
+ * Injecte toutes les iframes Power BI après connexion.
+ * Appelé depuis loginSuccess().
+ */
+function initPbiIframes(user) {
+  const pages = ['dashboard', 'sinistres', 'fraude', 'climat', 'ml', 'prediction'];
+  pages.forEach(p => {
+    const iframe = document.getElementById('pbi-' + p);
+    if (iframe) iframe.src = buildPbiUrl(p, user);
+  });
+}
+
+const API = 'https://stifle-union-breath.ngrok-free.dev/api';
+
+/* ================================================================
+   CONTRÔLE D'ACCÈS — visibilité des pages selon le rôle
+   ================================================================
+   Responsable Siège  : tous les dashboards, pas Administration
+   Administrateur     : tous les dashboards + Administration
+   Responsable Agence : tous les dashboards (filtrés par agence), pas Administration
+   ================================================================ */
+function applyRoleAccess(user) {
+  const role = user.role; // 'administrateur' | 'responsable siège' | 'responsable agence'
+
+  // Onglet Administration : visible uniquement pour l'admin
+  const adminNav = document.getElementById('adminNav');
+  if (adminNav) adminNav.style.display = (role === 'administrateur') ? '' : 'none';
+
+  // Tous les autres nav items sont visibles pour tous les rôles
+  // (les données Power BI sont filtrées via buildPbiUrl pour le responsable agence)
+}
 
 /* ---- Comptes autorisés ---- */
-const USERS = [
-  { email: 'responsableagence@assurance.com',    password: 'demo123' , name: 'Molka' , role: 'responsable agence',       roleLabel: 'responsable agence',       badgeClass: 'badge-blue' },
-  { email: 'responsablesiege@assurance.com', password: 'demo123' , name: 'Sarra' ,   role: 'responsable  siège',    roleLabel: 'Responsable  siège',    badgeClass: 'badge-purple' },
-  { email: 'admin@assurance.com',       password: 'demo123', name: 'Molka & Sarra',   role: 'administrateur', roleLabel: 'Administrateur', badgeClass: 'badge-red' },
+// Comptes fixes (siège + admin)
+const USERS_FIXES = [
+  { email: 'responsablesiege@assurance.com', password: 'demo123', name: 'Responsable Siège', role: 'responsable siège', roleLabel: 'RESPONSABLE_SIEGE', badgeClass: 'badge-purple' },
+  { email: 'admin@assurance.com',            password: 'demo123', name: 'Administrateur',    role: 'administrateur',    roleLabel: 'ADMINISTRATEUR',    badgeClass: 'badge-red' },
 ];
+
+// Génération automatique des 25 comptes agences depuis COMPTES_AGENCES
+const USERS_AGENCES = Object.entries(COMPTES_AGENCES).map(([email, a]) => ({
+  email,
+  password : a.password,
+  name     : a.nom,
+  role     : 'responsable agence',
+  roleLabel: 'RESPONSABLE_AGENCE',
+  badgeClass: 'badge-blue',
+}));
+
+// Table complète de tous les utilisateurs
+const USERS = [...USERS_FIXES, ...USERS_AGENCES];
 
 /* ---- État ---- */
 let currentUser = null;
 let sidebarOpen = true;
+
+/**
+ * Retourne le paramètre URL ?code_agence=BIATxx si l'utilisateur
+ * connecté est un Responsable Agence, sinon chaîne vide.
+ * À utiliser dans tous les fetch vers les API Flask filtrables.
+ */
+function agenceParam() {
+  // code_agence vient directement de Flask (ex: BIAT01)
+  if (!currentUser || currentUser.role !== 'responsable agence') return '';
+  if (!currentUser.code_agence) return '';
+  return '?code_agence=' + encodeURIComponent(currentUser.code_agence);
+}
 let chartEvolution = null, chartMontants = null, chartRepartition = null;
 const pageTitles = {
   dashboard: 'Dashboard Global',
   sinistres: 'Analyse Sinistres',
   fraude: 'Dashboard Fraude',
   climat: 'Risque Climatique',
+  ml    :    'Détection Fraude',
+  prediction : 'Prédiction Sinistres',
   admin: 'Administration',
 };
 
@@ -594,10 +809,22 @@ function handleLogin() {
     text.textContent = 'Se connecter';
 
     if (data.success) {
-      // Trouver le profil local pour roleLabel et badgeClass
-      const localUser = USERS.find(u => u.email === email) || {
-        name: data.user.nom, role: data.user.role.toLowerCase(),
-        roleLabel: data.user.role, badgeClass: 'badge-blue'
+      // Construire le profil utilisateur depuis la réponse Flask
+      // Flask retourne : role, nom, code_agence, nom_agence
+      const roleMap = {
+        'ADMINISTRATEUR'    : { label: 'Administrateur',    badge: 'badge-red',    role: 'administrateur' },
+        'RESPONSABLE_SIEGE' : { label: 'Responsable Siège', badge: 'badge-purple', role: 'responsable siege' },
+        'RESPONSABLE_AGENCE': { label: 'Responsable Agence',badge: 'badge-blue',   role: 'responsable agence' },
+      };
+      const rm = roleMap[data.user.role] || { label: data.user.role, badge: 'badge-blue', role: data.user.role.toLowerCase() };
+      const localUser = {
+        name      : data.user.nom,
+        email     : email,
+        role      : rm.role,
+        roleLabel : rm.label,
+        badgeClass: rm.badge,
+        nom_agence: data.user.nom_agence || null,  // ← clé du filtrage PBI
+        code_agence: data.user.code_agence || null,
       };
       currentUser = localUser;
       loginSuccess(localUser);
@@ -627,9 +854,23 @@ function loginSuccess(user) {
   badge.textContent = user.roleLabel;
   badge.className = 'user-role-badge badge ' + user.badgeClass;
   document.getElementById('topbarAvatar').textContent = user.name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0,2);
-  document.getElementById('adminNav').style.display = user.role === 'administrateur' ? '' : 'none';
   document.getElementById('sinistreBadge').textContent = '';
   sessionStart = new Date();
+
+  // Debug : afficher dans la console le rôle et nom_agence
+  console.log('[SmartAssur] Login OK —', user.role, '|', user.email);
+  if (user.role === 'responsable agence') {
+    console.log('[SmartAssur] Filtre PBI actif :', user.nom_agence || '⚠ nom_agence manquant');
+  } else {
+    console.log('[SmartAssur] Accès complet (pas de filtre agence)');
+  }
+
+  // Injecter les iframes Power BI avec les bons filtres selon le rôle
+  initPbiIframes(user);
+
+  // Appliquer les restrictions de navigation selon le rôle
+  applyRoleAccess(user);
+
   document.getElementById('loginPage').style.display = 'none';
   document.getElementById('app').classList.add('active');
   goTo('dashboard', document.querySelector('.nav-item'));
@@ -670,7 +911,7 @@ async function loadDashboard() {
 
 /* KPIs */
 async function loadDashboardStats() {
-  const res  = await fetch(`${API}/dashboard/stats`);
+  const res  = await fetch(`${API}/dashboard/stats${agenceParam()}`);
   const data = await res.json();
 
   document.getElementById('kpiSinistres').textContent = data.sinistres_en_cours.toLocaleString('fr-FR');
@@ -688,8 +929,8 @@ async function loadDashboardStats() {
 async function loadSinistres() {
   try {
     const [resData, resStats, resTypes] = await Promise.all([
-      fetch(`${API}/sinistres`),
-      fetch(`${API}/sinistres/stats`),
+      fetch(`${API}/sinistres${agenceParam()}`),
+      fetch(`${API}/sinistres/stats${agenceParam()}`),
       fetch(`${API}/sinistres/types`)   // ← nouveau
     ]);
     allSinistres = await resData.json();
@@ -702,19 +943,26 @@ async function loadSinistres() {
       types.map(t => `<option value="${t}">${t}</option>`).join('');
 
     // Stats
-    document.getElementById('statTotal').textContent    = stats.total.toLocaleString('fr-FR');
-    document.getElementById('statSuspects').textContent = stats.suspects.toLocaleString('fr-FR');
-    document.getElementById('statHaute').textContent    = stats.priorite_haute.toLocaleString('fr-FR');
-    const m = stats.montant_total;
-    document.getElementById('statMontant').textContent  =
-      m >= 1_000_000 ? (m/1_000_000).toFixed(1)+' M DT' : m.toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT';
+    if (document.getElementById('statTotal'))
+  document.getElementById('statTotal').textContent = stats.total.toLocaleString('fr-FR');
+if (document.getElementById('statSuspects'))
+  document.getElementById('statSuspects').textContent = stats.suspects.toLocaleString('fr-FR');
+if (document.getElementById('statHaute'))
+  document.getElementById('statHaute').textContent = stats.priorite_haute.toLocaleString('fr-FR');
+if (document.getElementById('statMontant')) {
+  const m = stats.montant_total;
+  document.getElementById('statMontant').textContent =
+    m >= 1_000_000 ? (m/1_000_000).toFixed(1)+' M DT' : m.toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT';
+}
+
+renderSinistresTable(allSinistres);
 
     renderSinistresTable(allSinistres);
   } catch(e) { console.error('Erreur sinistres:', e); }
 }
 /* Graphique évolution sinistres et fraudes */
 async function loadDashboardEvolution() {
-  const res  = await fetch(`${API}/dashboard/evolution`);
+  const res  = await fetch(`${API}/dashboard/evolution${agenceParam()}`);
   const data = await res.json();
 
   const labels   = data.map(d => d.mois);
@@ -745,7 +993,7 @@ chartEvolution = new Chart(ctx, {
 }
 /* Graphique montants exposés */
 async function loadDashboardMontants() {
-  const res  = await fetch(`${API}/dashboard/montants`);
+  const res  = await fetch(`${API}/dashboard/montants${agenceParam()}`);
   const data = await res.json();
 
   const labels  = data.map(d => d.mois);
@@ -777,7 +1025,7 @@ async function loadDashboardMontants() {
 
 /* Graphique répartition camembert */
 async function loadDashboardRepartition() {
-  const res  = await fetch(`${API}/dashboard/repartition`);
+  const res  = await fetch(`${API}/dashboard/repartition${agenceParam()}`);
   const data = await res.json();
 
   const labels  = data.map(d => d.type || 'Autre');
@@ -864,33 +1112,105 @@ function toggleAddUser() {
    ================================================================ */
 let allSinistres = [];
 
-async function loadSinistres() {
-  try {
-    const resData = await fetch(`${API}/sinistres`);
-    allSinistres = await resData.json();
-    renderSinistresTable(allSinistres);
-  } catch(e) { console.error('Erreur sinistres:', e); }
+let currentPage = 1;
+const PAGE_SIZE = 7;
+let filteredSinistres = [];
+
+function getAssureDisplay(s) {
+  const assure = (s.assure || '').trim();
+  if (!assure || assure.toUpperCase() === 'UNKNOWN') {
+    return '<em style="color:var(--text-secondary)">—</em>';
+  }
+  return assure;
 }
 
 function renderSinistresTable(data) {
+  filteredSinistres = data;
+  currentPage = 1;
+  renderPage();
+}
+
+function renderPage() {
   const tbody = document.getElementById('sinistresTableBody');
-  if (!data.length) {
+  const total = filteredSinistres.length;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  if (currentPage > totalPages) currentPage = totalPages;
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const pageData = filteredSinistres.slice(start, start + PAGE_SIZE);
+
+  if (!total) {
     tbody.innerHTML = '<tr class="empty-row"><td colspan="10">Aucun sinistre à afficher</td></tr>';
+    document.getElementById('paginationInfo').textContent = '';
+    document.getElementById('paginationPages').innerHTML = '';
+    document.getElementById('btnPrevPage').disabled = true;
+    document.getElementById('btnNextPage').disabled = true;
     return;
   }
-  tbody.innerHTML = data.slice(0,100).map(s => `
+
+  tbody.innerHTML = pageData.map(s => `
     <tr>
       <td style="font-weight:600;">#${s.num_sinistre}</td>
       <td>${s.date_survenance ? s.date_survenance.substring(0,10) : '—'}</td>
-      <td>${s.assure || '—'}</td>
+      <td>${getAssureDisplay(s)}</td>
       <td>${s.cause_exacte || '—'}</td>
       <td style="font-family:'DM Mono',monospace;">${s.montant_sap ? Number(s.montant_sap).toLocaleString('fr-FR',{maximumFractionDigits:0})+' DT' : '—'}</td>
-      <td><span style="font-weight:600;color:${s.indicateur_fraude?'var(--accent-red)':'var(--accent-green)'};">${s.indicateur_fraude ? '⚠ Suspect' : '✓ Normal'}</span></td>
+      <td><span style="font-weight:600;color:${s.indicateur_fraude?'var(--accent-red)':'var(--accent-green)'}">${s.indicateur_fraude ? '⚠ Suspect' : '✓ Normal'}</span></td>
       <td><span class="badge ${s.statut_sinistre==='En cours'?'badge-yellow':s.statut_sinistre==='Cloture'?'badge-blue':'badge-green'}">${s.statut_sinistre||'—'}</span></td>
       <td><span class="badge ${s.indicateur_fraude?'badge-red':'badge-blue'}">${s.indicateur_fraude?'Haute':'Normale'}</span></td>
       <td>${s.lieu_sinistre_gov || '—'}</td>
       <td><button class="btn btn-sm" style="padding:4px 10px;font-size:11px;" onclick="voirSinistre(${s.num_sinistre})">Voir</button></td>
     </tr>`).join('');
+
+  // Pagination controls
+  document.getElementById('paginationInfo').textContent =
+    `Affichage ${start+1}–${Math.min(start+PAGE_SIZE, total)} sur ${total} sinistres`;
+  document.getElementById('btnPrevPage').disabled = currentPage === 1;
+  document.getElementById('btnNextPage').disabled = currentPage === totalPages;
+
+  // Page buttons (max 7 visible)
+  const pagesEl = document.getElementById('paginationPages');
+  let pagesHtml = '';
+  const range = 3;
+  for (let p = 1; p <= totalPages; p++) {
+    if (p === 1 || p === totalPages || (p >= currentPage - range && p <= currentPage + range)) {
+      pagesHtml += `<button class="btn btn-sm ${p===currentPage?'btn-accent':''}" onclick="goToPage(${p})" style="padding:3px 9px;font-size:12px;min-width:32px;">${p}</button>`;
+    } else if (p === currentPage - range - 1 || p === currentPage + range + 1) {
+      pagesHtml += `<span style="align-self:center;color:var(--text-secondary);">…</span>`;
+    }
+  }
+  pagesEl.innerHTML = pagesHtml;
+}
+
+function changePage(dir) {
+  const totalPages = Math.max(1, Math.ceil(filteredSinistres.length / PAGE_SIZE));
+  currentPage = Math.max(1, Math.min(totalPages, currentPage + dir));
+  renderPage();
+}
+
+function goToPage(p) {
+  currentPage = p;
+  renderPage();
+}
+
+function resetFiltresSinistres() {
+  document.getElementById('sinSearchInput').value = '';
+  document.getElementById('filterType').value = '';
+  document.getElementById('filterStatut').value = '';
+  document.getElementById('filterPrio').value = '';
+  filterSinistres();
+}
+
+function exportSinistres() {
+  const rows = [['N° Sinistre','Date','Assuré','Type','Montant','Fraude','Statut','Zone']];
+  filteredSinistres.forEach(s => rows.push([
+    s.num_sinistre, s.date_survenance?.substring(0,10)||'', s.assure||'',
+    s.cause_exacte||'', s.montant_sap||0, s.indicateur_fraude?'Suspect':'Normal',
+    s.statut_sinistre||'', s.lieu_sinistre_gov||''
+  ]));
+  const csv = rows.map(r=>r.join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = 'data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);
+  a.download = 'sinistres_export.csv'; a.click();
 }
 
 /* ================================================================
@@ -905,7 +1225,7 @@ async function loadFraude() {
 }
 
 async function loadFraudeStats() {
-  const res = await fetch(`${API}/fraudes/stats`);
+  const res = await fetch(`${API}/fraudes/stats${agenceParam()}`);
   const data = await res.json();
   document.getElementById('fraudeKpiTotal').textContent   = data.total_fraudes.toLocaleString('fr-FR');
   document.getElementById('fraudeKpiTaux').textContent    = data.taux_detection + ' %';
@@ -916,7 +1236,7 @@ async function loadFraudeStats() {
 }
 
 async function loadFraudeTendance() {
-  const res = await fetch(`${API}/fraudes/tendance`);
+  const res = await fetch(`${API}/fraudes/tendance${agenceParam()}`);
   const data = await res.json();
   const ctx = document.getElementById('chartFraudeTendance').getContext('2d');
   if (chartFraudeTendance) chartFraudeTendance.destroy();
@@ -951,7 +1271,7 @@ async function loadFraudeTypes() {
 }
 
 async function loadFraudeZones() {
-  const res = await fetch(`${API}/fraudes/zones`);
+  const res = await fetch(`${API}/fraudes/zones${agenceParam()}`);
   const data = await res.json();
   const ctx = document.getElementById('chartFraudeZones').getContext('2d');
   if (chartFraudeZones) chartFraudeZones.destroy();
@@ -963,7 +1283,7 @@ async function loadFraudeZones() {
 }
 
 async function loadFraudeSurveillance() {
-  const res = await fetch(`${API}/fraudes/surveillance`);
+  const res = await fetch(`${API}/fraudes/surveillance${agenceParam()}`);
   const data = await res.json();
   const tbody = document.getElementById('surveillanceTableBody');
   if(!tbody) return;
@@ -1039,45 +1359,126 @@ async function loadClimatZones() {
       <span class="badge ${badgeColors[i%3]}" style="margin-left:16px;">${niveaux[i%3]}</span>
     </div>`).join('');
 }
+</script>
 
+<!-- ===== DÉTECTION FRAUDE (ML) ===== -->
+<div class="page" id="page-ml">
+  <iframe id="pbi-ml" title="Détection Fraude" width="100%" style="height:calc(100vh - 60px);border:none;display:block;" src="" frameborder="0" allowfullscreen="true"></iframe>
+</div>
+
+<!-- ===== PRÉDICTION SINISTRES ===== -->
+<div class="page" id="page-prediction">
+  <iframe id="pbi-prediction" title="Prédiction Sinistres" width="100%" style="height:calc(100vh - 60px);border:none;display:block;" src="" frameborder="0" allowfullscreen="true"></iframe>
+</div>
+
+<script>
 /* ================================================================
    ADMINISTRATION
    ================================================================ */
+// État local des utilisateurs (enrichi depuis l'API)
+let adminUsers = [];
+
 async function loadAdmin() {
   try {
-    const [resUsers, resStats] = await Promise.all([fetch(`${API}/admin/users`), fetch(`${API}/admin/system-stats`)]);
-    const users = await resUsers.json();
-    const stats = await resStats.json();
-    const roleClass = {'Administrateur':'badge-red','Responsable Agence':'badge-blue','Responsable Siège':'badge-purple'};
-    const tbody = document.getElementById('usersTableBody');
-    if(tbody) tbody.innerHTML = users.map(u=>`
-      <tr>
-        <td style="font-weight:600;">${u.nom}</td>
-        <td>${u.email}</td>
-        <td><span class="badge ${roleClass[u.role]||'badge-blue'}">${u.role}</span></td>
-        <td><span class="badge badge-green">${u.statut}</span></td>
-        <td style="color:var(--text-secondary);">${u.derniere_connexion}</td>
-        <td><div style="display:flex;gap:8px;">
-          <button class="btn btn-sm" style="padding:4px 10px;font-size:11px;">✏ Éditer</button>
-          <button class="btn btn-sm" style="padding:4px 10px;font-size:11px;background:var(--accent-red);color:#fff;border-color:var(--accent-red);">🗑</button>
-        </div></td>
-      </tr>`).join('');
+    const resUsers = await fetch(`${API}/admin/users`);
+    adminUsers = await resUsers.json();
+    renderUsersTable();
   } catch(e) { console.error('Erreur admin:', e); }
+}
+
+function renderUsersTable() {
+  const roleClass = {'Administrateur':'badge-red','Responsable Agence':'badge-blue','Responsable Siège':'badge-purple'};
+  const tbody = document.getElementById('usersTableBody');
+  if (!tbody) return;
+  tbody.innerHTML = adminUsers.map((u, idx) => `
+    <tr style="${u.statut==='Inactif'?'opacity:0.55;':''}">
+      <td style="font-weight:600;">${u.nom}</td>
+      <td style="color:var(--text-secondary);font-family:'DM Mono',monospace;font-size:12px;">${u.email}</td>
+      <td><span class="badge ${roleClass[u.role]||'badge-blue'}">${u.role}</span></td>
+      <td><span class="badge ${u.statut==='Actif'?'badge-green':'badge-red'}">${u.statut}</span></td>
+      <td style="color:var(--text-secondary);">${u.derniere_connexion||'—'}</td>
+      <td><div style="display:flex;gap:8px;">
+        <button class="btn btn-sm" style="padding:4px 10px;font-size:11px;" onclick="editerUtilisateur(${idx})">✏ Éditer</button>
+        <button class="btn btn-sm" style="padding:4px 10px;font-size:11px;background:${u.statut==='Actif'?'var(--accent-red)':'var(--accent-green)'};color:#fff;border-color:${u.statut==='Actif'?'var(--accent-red)':'var(--accent-green)'};" onclick="toggleUserStatut(${idx})">${u.statut==='Actif'?'Désactiver':'Réactiver'}</button>
+      </div></td>
+    </tr>`).join('');
+}
+
+function toggleUserStatut(idx) {
+  adminUsers[idx].statut = adminUsers[idx].statut === 'Actif' ? 'Inactif' : 'Actif';
+  renderUsersTable();
+}
+
+function editerUtilisateur(idx) {
+  const u = adminUsers[idx];
+  const nom = prompt('Nom complet :', u.nom);
+  if (nom === null) return;
+  const role = prompt('Rôle (Administrateur / Responsable Agence / Responsable Siège) :', u.role);
+  if (role === null) return;
+  if (nom.trim()) adminUsers[idx].nom = nom.trim();
+  if (role.trim()) adminUsers[idx].role = role.trim();
+  renderUsersTable();
+}
+
+function toggleNomAgenceField() {
+  const role = document.getElementById('newUserRole')?.value;
+  const grp  = document.getElementById('nomAgenceGroup');
+  if (grp) grp.style.display = (role === 'Responsable Agence') ? 'block' : 'none';
+}
+
+function creerUtilisateur() {
+  const nom       = document.getElementById('newUserNom')?.value?.trim();
+  const email     = document.getElementById('newUserEmail')?.value?.trim();
+  const role      = document.getElementById('newUserRole')?.value;
+  const nomAgence = document.getElementById('newUserNomAgence')?.value || null;
+
+  if (!nom || !email || !role) {
+    alert('Veuillez remplir tous les champs (nom, email et rôle).');
+    return;
+  }
+  if (role === 'Responsable Agence' && !nomAgence) {
+    alert('Veuillez sélectionner le nom de l\'agence.');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    alert('Adresse email invalide.');
+    return;
+  }
+  if (adminUsers.find(u => u.email === email)) {
+    alert('Un utilisateur avec cet email existe déjà.');
+    return;
+  }
+  adminUsers.push({
+    id: Date.now(),
+    nom, email, role,
+    nom_agence: nomAgence,
+    statut: 'Actif',
+    derniere_connexion: 'Jamais'
+  });
+  renderUsersTable();
+  // Reset form
+  document.getElementById('newUserNom').value = '';
+  document.getElementById('newUserEmail').value = '';
+  document.getElementById('newUserRole').value = '';
+  document.getElementById('newUserNomAgence').value = '';
+  document.getElementById('nomAgenceGroup').style.display = 'none';
+  toggleAddUser();
 }
 
 /* ================================================================
    FILTRE SINISTRES
    ================================================================ */
 function filterSinistres() {
-  const search = document.querySelector('.search-input')?.value.toLowerCase() || '';
+  const search = (document.getElementById('sinSearchInput')?.value || '').toLowerCase();
   const type   = document.getElementById('filterType')?.value || '';
   const statut = document.getElementById('filterStatut')?.value || '';
   const prio   = document.getElementById('filterPrio')?.value || '';
 
   let filtered = allSinistres.filter(s => {
+    const assureDisplay = (s.assure || '').toUpperCase().includes('UNKNOWN') ? (s.raison_sociale || s.nom_entreprise || '') : (s.assure || '');
     const matchSearch = !search ||
       String(s.num_sinistre).includes(search) ||
-      (s.assure||'').toLowerCase().includes(search) ||
+      assureDisplay.toLowerCase().includes(search) ||
       (s.cause_exacte||'').toLowerCase().includes(search) ||
       (s.lieu_sinistre_gov||'').toLowerCase().includes(search);
     const matchType   = !type   || (s.cause_exacte||'') === type;
@@ -1303,7 +1704,7 @@ function carteGetColor(val, arr, metric) {
 async function loadCarte() {
   try {
     // 1. Charger données MySQL
-    const res = await fetch(`${API}/dashboard/carte`);
+    const res = await fetch(`${API}/dashboard/carte${agenceParam()}`);
     carteGovs = await res.json();
 
     // 2. Initialiser Leaflet une seule fois
@@ -1361,7 +1762,7 @@ const GOV_CENTERS = {
   'sidibouzid':  [35.03, 9.48],
   'siliana':     [36.09, 9.37],
   'sousse':      [35.83, 10.64],
-  'tataouine':   [31.00, 10.45],
+  'tataouine':   [32.93, 10.45],
   'tozeur':      [33.92, 8.13],
   'tunis':       [36.82, 10.18],
   'zaghouan':    [36.40, 10.14],

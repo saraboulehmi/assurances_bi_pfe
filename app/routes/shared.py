@@ -1,0 +1,32 @@
+from datetime import datetime
+
+# Dictionnaire initialisé avec tous les comptes (connexion = None = jamais)
+LAST_LOGIN = {
+    'admin@assurance.com'                 : None,
+    'responsablesiege@assurance.com'      : None,
+    'agence.bizerte@assurance.com'        : None,
+    'agence.mateur@assurance.com'         : None,
+    'agence.ariana@assurance.com'         : None,
+    'agence.carthage@assurance.com'       : None,
+    'agence.tunislag1@assurance.com'      : None,
+    'agence.tunislag2@assurance.com'      : None,
+    'agence.jeanjaures@assurance.com'     : None,
+    'agence.citekhadhra@assurance.com'    : None,
+    'agence.megrine@assurance.com'        : None,
+    'agence.benarous@assurance.com'       : None,
+    'agence.nabeul@assurance.com'         : None,
+    'agence.mrezga@assurance.com'         : None,
+    'agence.soussecentre@assurance.com'   : None,
+    'agence.soussekh@assurance.com'       : None,
+    'agence.monastir@assurance.com'       : None,
+    'agence.mahdia@assurance.com'         : None,
+    'agence.sfaxchaker@assurance.com'     : None,
+    'agence.sfaxgremda@assurance.com'     : None,
+    'agence.sfaxarwika@assurance.com'     : None,
+    'agence.gabes@assurance.com'          : None,
+    'agence.djerba@assurance.com'         : None,
+    'agence.centreexpsf@assurance.com'    : None,
+    'agence.centreexptl@assurance.com'    : None,
+    'agence.soukra@assurance.com'         : None,
+    'agence.sfaxcentre@assurance.com'     : None,
+}
